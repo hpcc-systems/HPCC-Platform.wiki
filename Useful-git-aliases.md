@@ -12,3 +12,6 @@ Display a tree of the commits.
 
     tree=log --graph --oneline
 
+And if you really want a graphviz dependency view of your commits....
+
+    graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
