@@ -15,3 +15,10 @@ Display a tree of the commits.
 And if you really want a graphviz dependency view of your commits....
 
     graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
+
+
+To find out what changes from upstream\master are available to merge into your master
+
+    git fetch upstream
+    git log master..remotes/upstream/master
+
