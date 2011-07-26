@@ -2,14 +2,20 @@ The first line of the commit message should be a short description (50 character
 
 The body should provide a meaningful commit message, which:
 * uses the imperative, present tense: “change” not “changed” or “changes”.
+
 * includes motivation for the change, and contrasts its implementation with previous behaviour.
+
 * Wrap lines at 72 chars or so
 
 
 See
+
 * http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
+
 * http://git.kernel.org/?p=git/git.git;a=blob;f=Documentation/SubmittingPatches;h=ece3c77482b3ff006b973f1ed90b708e26556862;hb=HEAD
+
 * http://365git.tumblr.com/post/3308646748/writing-git-commit-messages
+
 for some justifications on this strategy
 
 An example commit message:
