@@ -21,7 +21,7 @@ for some justifications on this strategy
 
 An example commit message:
 
-    BUG: #nnnnn - Capitalized, short (50 chars) summary
+    BUG:nnnnn Capitalized, short (50 chars) summary
     
     More detailed explanatory text, if necessary.  Wrap it to about 72
     characters or so.  In some contexts, the first line is treated as the
@@ -42,3 +42,7 @@ An example commit message:
       single space, with blank lines in between, but conventions vary here
     
     - Use a hanging indent
+
+In order to save a bit of space on the short summary, and to fit the 'present tense' paradigm, I propose that 
+where we previously used FIXED: and FEATURE: we should say FIX: or NEW:. REGRESSION has never been particularly useful
+(as it doesn't indicate which version it was first broken in) and should be withdrawn. Not sure what I think about INTERNAL: (is there really any such thing any more?)
