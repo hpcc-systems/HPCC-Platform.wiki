@@ -46,3 +46,5 @@ An example commit message:
 In order to save a bit of space on the short summary, and to fit the 'present tense' paradigm, I propose that 
 where we previously used FIXED: and FEATURE: we should say FIX: or NEW:. REGRESSION has never been particularly useful
 (as it doesn't indicate which version it was first broken in) and should be withdrawn. Not sure what I think about INTERNAL: (is there really any such thing any more?)
+
+NOTE: These guidelines refer to the git commit message and not any github comment fields used for discussing a commit, pull-request, or line. The github comment fields do not form part of the project's git history. When submitting a pull request there is no need to put anything in the pull-request's comment field in most cases - the commit messages should already explain the reason for the request. Comments on the pull-request might be useful for such things as "this pull request is dependent on you having taken that other one" or suchlike...
