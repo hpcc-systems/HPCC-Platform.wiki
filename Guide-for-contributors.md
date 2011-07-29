@@ -1,0 +1,1 @@
+We need to create this. The one at [http://readthedocs.org/docs/packaginator/en/latest/contributing.html](http://readthedocs.org/docs/packaginator/en/latest/contributing.html) looks pretty close to what we will want, though we'll probably need to add something about signing your commits and the contributory agreement.
