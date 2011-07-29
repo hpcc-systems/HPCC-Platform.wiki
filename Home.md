@@ -4,6 +4,7 @@ Welcome to the HPCC-Platform wiki!
 [[Preferred-Git-settings]]  
 [[Hints and Tips]]  
 [[Visual 3 way merge]]  
+[[Guide for contributors]]
 [[Git commit message guidelines]]
 
 [[Syncing an upstream master]]  
