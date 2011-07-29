@@ -1,8 +1,8 @@
-The first line of the commit message should be a short description (50 characters is the soft limit), and should skip the full stop.
+The first line of the commit message should be a short description (50 characters is the soft limit), should start with a capital letter and should skip the full stop.
 
 The body should provide a meaningful commit message, which:
 
-* uses the imperative, present tense: “change” not “changed” or “changes”.
+* uses the imperative, present tense: “change” not “changed” or “changes”. Describe what the effect of applying the change will be, not what you did do make the change.
 
 * includes motivation for the change, and contrasts its implementation with previous behaviour.
 
@@ -21,7 +21,7 @@ for some justifications on this strategy
 
 An example commit message:
 
-    BUG:nnnnn Capitalized, short (50 chars) summary
+    BUG:nnnnn Short summary (around 50 chars)
     
     More detailed explanatory text, if necessary.  Wrap it to about 72
     characters or so.  In some contexts, the first line is treated as the
