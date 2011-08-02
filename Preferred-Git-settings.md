@@ -4,7 +4,7 @@ On Windows, \Users\Home\.gitconfig reads:
 		excludesfile = .gitignore
 		editor = 'C:/util/notepad++.exe' -multiInst -notabbar -nosession -noPlugin
 		autocrlf = true
-		whitespace = trailing-space,tab-in-indent
+		whitespace = tab-in-indent
 	[user]
 		name = Richard Chapman
 		email = rchapman@hpccsystems.com
