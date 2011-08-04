@@ -1,5 +1,10 @@
 This is the batch file I use for compiling sourcedoc.xml into HTML for checking:
+
     libxslt\bin\xsltproc.exe  --novalid --nonet --xinclude c:\docbook\xsl\html\chunk.xsl %1
+
+To select the output directory include -o <directory>\dummyfile e.g.,
+
+    -o c:\build\docbook\dummy
 
 You need to get hold of the following (or equivalent) to run xsltproc:
 
