@@ -22,6 +22,10 @@ To find out what changes from upstream\master are available to merge into your m
     git fetch upstream
     git log master..remotes/upstream/master
 
+If you get bored typing in the namefor the candidate branch (e.g., candidate-3.2.x) then you can create a symbiolic alias which can be used instead.  E.g.,
+
+    git symbolic-ref refs/heads/next refs/heads/candidate-3.2.x
+
 Quite a useful link for undertanding what the different formats for the references to commit versions (e.g., HEAD^2~5^^), see [Specifying revisions](http://www.kernel.org/pub/software/scm/git/docs/git-rev-parse.html#_specifying_revisions)
 
 
