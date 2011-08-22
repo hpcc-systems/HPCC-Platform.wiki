@@ -35,6 +35,18 @@ Display a tree of the commits.
 
     tree=log --graph --oneline
 
+What branch am I currently on?
+
+    whoami="!f1() { git branch --merged HEAD --color=never | grep '*' | sed 's/* //'; }; f1;"
+
+What is the common commit between this branch and master?
+
+    mcommon="!f1() { git merge-base `git whoami` master; }; f1;"
+
+Use the diffall tool to generate all difference between this branch, and its common commit with master.
+
+    bc="!f1() { git diffall `git mcommon`; }; f1;"
+
 And if you really want a graphviz dependency view of your commits....
 
     graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
