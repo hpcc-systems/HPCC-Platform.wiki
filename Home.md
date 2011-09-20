@@ -34,3 +34,5 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
  - [[Syncing an upstream master]]
 
  - [[Editing sourcedoc.xml files]]  
+
+ - [[Suggestions for simple modifications]]
