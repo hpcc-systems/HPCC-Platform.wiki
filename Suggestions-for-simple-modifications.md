@@ -52,7 +52,7 @@ The following is a list of potential changes which will hopefully fit the bill. 
 
 * Cache the row allocators in the xml transformation classes.  (Will require onCreate() to be added..)
 
-* , PROJECT option on a JOIN to indicate it is worth pre-projecting any complex join fields.  (Note projecting a guarded join condition could slow it down significantly, so may only apply to first, or need to be configurable.)
+* Add a PROJECT (?) option on a JOIN to indicate it is worth pre-projecting any complex join fields.  (Note projecting a guarded join condition could slow it down significantly, so may only apply to first, or need to be configurable.)
 
 More complex:
 
