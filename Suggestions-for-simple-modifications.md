@@ -1,4 +1,6 @@
-New to the system, and looking for something small and/or fairly self-contained to work on?  The following is hopefully a list of potential changes which hopeully fit the bill.
+New to the system, and looking for something small and/or fairly self-contained to work on?
+
+The following is a list of potential changes which will hopefully fit the bill.  Please feel free to ask for more details.
 
 
 
