@@ -8,13 +8,13 @@ Now you need to run CMake to populate your build directory with Makefiles and sp
 
 For release builds, do:
 
-`cd ~/hpcc/build
-cmake ../src`
+    cd ~/hpcc/build
+    cmake ../src
 
 If you're running a debug build, do:
 
-`cd ~/hpcc/build
-cmake -DCMAKE_BUILD_TYPE:STRING=Debug ../src`
+    cd ~/hpcc/build
+    cmake -DCMAKE_BUILD_TYPE:STRING=Debug ../src
 
 CMake will check for necessary dependencis like binutils, boost regex, cppunit, pthreads, etc. If everything is correct, it'll create the necessary Makefiles and you're ready to build HPCC.
 
@@ -24,7 +24,7 @@ It doesn't take too long to compile HPCC, but it's highly recommended that you u
 
 So, on a quad-core machine, the command you should type is:
 
-`make -j4`
+    make -j4
 
 That will make all binaries, libraries and scripts necessary to create the package.
 
@@ -34,7 +34,7 @@ The recommended way to install HPCC in your machine (even for testing) is to use
 
 Just type:
 
-`make package`
+    make package
 
 and it'll create the appropriate package for you to install. The package will be inside the build directory.
 
@@ -50,9 +50,9 @@ So, using `dpkg -i` for example, won't work. You'll have to use synaptic, aptitu
 
 If your installation succeeded, you should see the service in `/etc/init.d` (or `/etc/rc.d/init.d` on RPM based distros) called `hpcc-init`. This service follows the standard Linux service interface, where you can use commands like:
 
-`sudo /etc/init.d/hpcc-init status
-sudo /etc/init.d/hpcc-init start
-sudo /etc/init.d/hpcc-init stop`
+    sudo /etc/init.d/hpcc-init status
+    sudo /etc/init.d/hpcc-init start
+    sudo /etc/init.d/hpcc-init stop
 
 Use `hpcc-init start` and make sure there are no error messages. If everything went ok, check that the cluster is up and running by visiting the [admin page](http://localhost:8010/) on your browser.
 
