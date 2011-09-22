@@ -44,7 +44,13 @@ In my system (Ubuntu 11.04), it created a package called `hpccsystems-platform-c
 
 The HPCC package has dependencies built in, and your system might not have them all (you can have the source package in order to build, but not the library package installed by your package manager, for example).
 
-So, using `dpkg -i` for example, won't work. You'll have to use synaptic, aptitude, apt-get or other solutions (see [here](https://help.ubuntu.com/community/InstallingSoftware) for Ubuntu based installation).
+Install the package:
+    sudo dpkg -i
+
+And fix the dependencies:
+    sudo apt-get -f install
+
+(see [here](https://help.ubuntu.com/community/InstallingSoftware) for Ubuntu based installation).
 
 ## Starting the services
 
