@@ -38,7 +38,7 @@ Just type:
 
 and it'll create the appropriate package for you to install. The package will be inside the build directory.
 
-In my system (Ubuntu 11.04), it created a package called `hpccsystems-platform-community_3.3.0-1trunk-Debugnatty_amd64.deb'.
+In my system (Ubuntu 11.04), it created a package called `hpccsystems-platform-community_3.3.0-1trunk-Debugnatty_amd64.deb`.
 
 ## Installing the package
 
@@ -46,7 +46,7 @@ The HPCC package has dependencies built in, and your system might not have them 
 
 Install the package:
 
-    sudo dpkg -i
+    sudo dpkg -i hpccsystems-platform-community_3.3.0-1trunk-Debugnatty_amd64.deb
 
 And fix the dependencies:
 
