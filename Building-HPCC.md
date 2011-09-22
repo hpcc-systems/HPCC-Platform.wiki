@@ -24,7 +24,7 @@ It doesn't take too long to compile HPCC, but it's highly recommended that you u
 
 So, on a quad-core machine, the command you should type is:
 
-    make -j4
+    make -j6
 
 That will make all binaries, libraries and scripts necessary to create the package.
 
