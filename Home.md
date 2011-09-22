@@ -23,7 +23,7 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
  - [[Preferred-Git-settings]]
 
- - [[Building-HPCC]]
+ - [[Building HPCC]]
 
  - [[Hints and Tips]]
 
