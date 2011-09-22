@@ -21,7 +21,7 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
  - [[Git step by step]]
 
- - [[Preferred-Git-settings]]
+ - [[Preferred Git settings]]
 
  - [[Building HPCC]]
 
