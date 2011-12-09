@@ -36,6 +36,18 @@ The following is a list of potential changes which will hopefully fit the bill. 
 
 * Optimize COUNT(DATASET(myset, rec)) to COUNT(myset)
 
+* Combine aggregations.  E.g, 
+```
+cnt1 := COUNT(ds(filter1));
+cnt2 := COUNT(ds(filter2));
+becomes
+agg := TABLE(ds, {cnt1 := COUNT(GROUP, filter1); cnt2 := COUNT(GROUP, filter2); });
+cnt1 := agg[1].cnt1;
+cnt2 := agg[1].cnt2;
+```
+The advantage is that the counts will be done directly on the disk buffer withour creating records and splitting - and will also reduce multithreading overhead.
+
+
 * Use a thread variable for the bcd stack and remove the bcd critical block.
 
 * Finish support for utf8 fields.
