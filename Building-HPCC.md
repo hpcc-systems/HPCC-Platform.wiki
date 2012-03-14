@@ -1,5 +1,11 @@
 Assuming you already have your git repository set up (see [[Git-step-by-step]]), you can build and install HPCC.
 
+## Prerequisites
+
+On Linux (Ubuntu 11.10) the build process requires some additional packages:
+
+    sudo apt-get install g++ gcc make bison flex binutils-dev libldap2-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev
+
 ## CMake
 
 When building with CMake, it is recommended to create a separate directory for the built files. You can create it either inside the source tree or outside, depends much on personal preference. I'll assume you're creating it outside. If your source is under, say, `~/hpcc/src`, create a build directory outside of the tree at `~/hpcc/build`.
