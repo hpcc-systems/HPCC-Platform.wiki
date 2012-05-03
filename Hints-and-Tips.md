@@ -52,5 +52,10 @@ And if you really want a graphviz dependency view of your commits....
     graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
 
 
-
+##Merging code from someone else's branch into your working branch##
+From time to time, it might be necessary to pull someone else's branch into your own.
+Here are the commands for that:
+ `git pull https://github.com/hpcc-systems/HPCC-Platform.git`
+ `git checkout -b NameOfYourOwnBranch NameOfBranchYouWantToBaseItOn`
+ `git pull https://github.com/DeveloperName/HPCC-Platform.git TheirBranch`
 
