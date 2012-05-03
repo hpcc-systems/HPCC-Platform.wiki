@@ -59,3 +59,5 @@ Here are the commands for that:
  `git checkout -b NameOfYourOwnBranch NameOfBranchYouWantToBaseItOn`
  `git pull https://github.com/DeveloperName/HPCC-Platform.git TheirBranch`
 
+##Generating Pretty ChangeLogs##
+`git log --since=2012-01-01 --until=2012-01-31 --pretty=format:'`%h`%an`%ai`%s`' `
