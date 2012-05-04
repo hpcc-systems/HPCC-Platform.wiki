@@ -4,7 +4,7 @@ Assuming you already have your git repository set up (see [[Git-step-by-step]]),
 
 On Linux (Ubuntu 11.10) the build process requires some additional packages:
 
-    sudo apt-get install g++ gcc make bison flex binutils-dev libldap2-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev
+    sudo apt-get install g++ gcc make bison flex binutils-dev libldap2-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev
 
 ## CMake
 
