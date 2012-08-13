@@ -1,4 +1,4 @@
-The first line of the commit message should be a short description (50 characters is the soft limit), should start with a capital letter and should skip the full stop.
+The first line of the commit message must start with gh-NNNN where NNNN is the GitHub issue number being addressed, followed by a short description of the issue, which should start with a capital letter and should not end with a the full stop. The total line length should be no more than 80 characters. 
 
 The body should provide a meaningful commit message, which:
 
@@ -6,7 +6,7 @@ The body should provide a meaningful commit message, which:
 
 * includes motivation for the change, and contrasts its implementation with previous behaviour.
 
-* Wrap lines at 72 chars or so
+* Wrap lines at no more than 80 charaters
 
 
 See
@@ -21,10 +21,10 @@ for some justifications on this strategy
 
 An example commit message:
 
-    BUG:nnnnn Short summary (around 50 chars)
+    gh-nnnnn Short summary of the issue
     
-    More detailed explanatory text, if necessary.  Wrap it to about 72
-    characters or so.  In some contexts, the first line is treated as the
+    More detailed explanatory text, if necessary.  Wrap it to no more than
+    80 characters.  In some contexts, the first line is treated as the
     subject of an email and the rest of the text as the body.  The blank
     line separating the summary from the body is critical (unless you omit
     the body entirely); tools like rebase can get confused if you run the
@@ -43,10 +43,6 @@ An example commit message:
     
     - Use a hanging indent
 
-In order to save a bit of space on the short summary, and to fit the 'present tense' paradigm, I propose that 
-where we previously used FIXED: and FEATURE: we should say FIX: or NEW:. REGRESSION has never been particularly useful
-(as it doesn't indicate which version it was first broken in) and should be withdrawn. Not sure what I think about INTERNAL: (is there really any such thing any more?)
-
-One way to approach the writing of commit messages is to consider the audience, and where each message will end up. Write the 1st line on the assumption you are writing a line in the 'short' changelog of the next release. Write the body on the assumption that the reader could be trying to work out if an issue they have seen could be related to this change, OR looking at a change in the code trying to work out why it was done. At the bottom, if appropriate, add a final line referencing any bug numbers, being careful to use the syntax that GitHub recognizes in order to link or automatically close issues - use ```Fixed gh-XXXX.``` if the associated issue can be closed once this change is merged, or just ```See gh-XXXX.``` if that is not appropriate.
+One way to approach the writing of commit messages is to consider the audience, and where each message will end up. Write the 1st line on the assumption you are writing a line in the 'short' changelog of the next release. Write the body on the assumption that the reader could be trying to work out if an issue they have seen could be related to this change, OR looking at a change in the code trying to work out why it was done. At the bottom, if appropriate, add a final line referencing any bug numbers, being careful to use the syntax that GitHub recognizes in order to link or automatically close issues - use ```Fixed gh-XXXX.``` if the associated issue can be closed once this change is merged.
 
 NOTE: These guidelines refer to the git commit message and not any github comment fields used for discussing a commit, pull-request, or line. The github comment fields do not form part of the project's git history. When submitting a pull request there is no need to put anything in the pull-request's comment field in most cases - the commit messages should already explain the reason for the request. Comments on the pull-request might be useful for such things as "this pull request is dependent on you having taken that other one" or suchlike...
