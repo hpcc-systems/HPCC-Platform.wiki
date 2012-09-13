@@ -29,6 +29,8 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
  - [[Issue tracking workflow]]
 
+ - [[Code-Review-Checklist]]
+
  - [[Visual 3 way merge]]
 
  - [[Guide for contributors]]
