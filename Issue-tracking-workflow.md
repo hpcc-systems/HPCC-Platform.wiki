@@ -1,4 +1,4 @@
-HPCC-Platform issue tracking has been moved from GitHub to a [Jira-based system](http://track.hpccsystems.com/). The Jira issue is much more powerful and configurable than the GitHub one, and should allow us to track and manage what is fixed for what version by what developer much more effectively.
+HPCC-Platform issue tracking has been moved from GitHub to a [Jira-based system](http://track.hpccsystems.com/). The Jira issue tracker is much more powerful and configurable than the GitHub one, and should allow us to track and manage what is fixed for what version by what developer much more effectively.
 
 We will still use the GitHub pull-request mechanism (at least for the time-being) for reviewing and accepting contributions.
 
