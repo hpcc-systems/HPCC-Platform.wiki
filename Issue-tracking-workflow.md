@@ -9,7 +9,7 @@ The workflow in Jira should look like this:
 1. A new issue is created, and goes into the 'New' state.
 2. New issues are triaged regularly to see if any are urgent (and need flagging for immediate action) or can be trivially closed (duplicates or spam). Generally, they will be 'Accepted' and move into the 'Open' state
 3. An issue that a developer is actively working on is moved into the 'Active' state.
-4. When a pull-request is ready, selecting the 'Pull request issued' in Jira will allow a reference (URL) for the pull to be entered, and the issue moves into the 'Merge pending' state
+4. When a pull-request is ready, selecting the 'Attach Pull Request' in Jira will allow a reference (URL) for the pull to be entered, and the issue moves into the 'Merge pending' state
 5. When the pull request is accepted, the issue moves into the 'Resolved' state. If the pull request is not accepted, the issue can be moved back into the active state.
 6. Once testing is complete and/or the reporter is happy with the resolution (including docs and tests where necessary), the issue may be moved into the 'Closed' state
 
