@@ -29,7 +29,7 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
  - [[Issue tracking workflow]]
 
- - [[Code-Review-Checklist]]
+ - [[Code review checklist]]
 
  - [[Visual 3 way merge]]
 
