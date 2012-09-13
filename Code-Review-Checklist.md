@@ -11,6 +11,10 @@ Comprehensibility of the code.
 
 * Does it have a documentation impact?  If so, does the pull request contain the documentation?
 
+* Are there test cases with the code? If not, why not?
+
+* Does the pull request mention which tests were performed?
+
 Structure of the code.
 * Could some of the code be commoned up or use existing functions instead?
 
