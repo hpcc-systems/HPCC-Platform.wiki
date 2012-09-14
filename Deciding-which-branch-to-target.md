@@ -1,4 +1,4 @@
-Our current process aims to release frequently, with incremental changes as bug-fixes to the current version, but having a new minor version every few months. A couple of minor versions later, we release a major version that will disrupt compatibility, but we may continue supporting the previous version until all issues have been resolved in the new release.
+Our current process aims to release frequently, with incremental changes as bug-fixes to the current version, but having a new minor version every few months. A couple of minor versions later, we release a major version that will disrupt compatibility, but we will continue supporting the previous version until all issues have been resolved in the new release.
 
 We follow the standard major.minor.point-seq release numbering, with even numbers being the public releases. For example, 3.8.2 is the current release, with 3.10 being the next and 4.0 being the next major. We also use branches named `candidate-MAJOR.MINOR.x` as being the ones that receive the commits for the releases already spawned off the `master` branch, and the `master` branch for whatever is too far away. So, to which branch should you target your fix/feature?
 
@@ -6,7 +6,7 @@ We follow the standard major.minor.point-seq release numbering, with even number
 
 If the work you're doing is for the current/next release, target it to the `candidate` branch of its release version. So, if it is release `3.8.2`, target to `candidate-3.8.x` and that will get either cherry-picked or merged back to the release branch `candidate-3.8.2`.
 
-Al commits to `candidate` branches will be merged back to newer `candidate` branches (ex: 3.8.x -> 3.10.x) and that to `master`. So, don't worry that you're commit will be available in all subsequent releases as well.
+All commits to `candidate` branches will be merged into newer `candidate` branches (ex: 3.8.x -> 3.10.x) and then to `master`. So, don't worry that your commit will be available in all subsequent releases as well.
 
 ### Future
 
