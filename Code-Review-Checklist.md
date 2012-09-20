@@ -25,6 +25,8 @@ Functionality of the code.
 
 * Are there any dangling references to objects which remain after an object has gone out of scope?  (Seems to often happen with StringBuffer.str().)
 
+* Any access to NULL pointers?
+
 * Any access to uninitialised variables?
 
 * Is the code thread safe?  Unprotected access to shared variables?  Deadlock/livelock?
@@ -34,6 +36,3 @@ Functionality of the code.
 * Does it correctly handle boundary conditions?
 
 * Could it introduce any security issues?
-
-* Does the patch contain any relevant test code?
-
