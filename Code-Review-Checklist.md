@@ -25,7 +25,7 @@ Functionality of the code.
 
 * Are there any dangling references to objects which remain after an object has gone out of scope?  (Seems to often happen with StringBuffer.str().)
 
-* Any access to NULL pointers?
+* Any access via pointers that could potentially be NULL?
 
 * Any access to uninitialised variables?
 
