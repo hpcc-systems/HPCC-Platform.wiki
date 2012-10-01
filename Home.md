@@ -42,3 +42,5 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
  - [[Editing sourcedoc.xml files]]  
 
  - [[Suggestions for simple modifications]]
+
+ - [[Jira Integration]]
