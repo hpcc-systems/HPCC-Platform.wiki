@@ -1,6 +1,6 @@
 We're using a new bug-tracking system, Jira, here: http://track.hpccsystems.com
 
-The GitHub pull request process is integrated with the Jira work-flow, which can be accessed HERE (where?), and most of it happens automatically via external triggers. 
+The GitHub pull request process is integrated with the Jira work-flow (request, pull, merge), and most of it happens automatically via external triggers.
 
 But there is one thing that doesn't work like it used to in GitHub, the highlight of the issue names on pull requests. So we did a Grease Monkey script to simulate that.
 
