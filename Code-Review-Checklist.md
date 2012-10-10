@@ -29,6 +29,8 @@ Functionality of the code.
 
 * Any access to uninitialised variables?
 
+* Check any const_casts - are they really valid?
+
 * Is the code thread safe?  Unprotected access to shared variables?  Deadlock/livelock?
 
 * Does it correctly handle error conditions including exceptions?
