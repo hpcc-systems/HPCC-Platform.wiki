@@ -15,7 +15,7 @@ Copy and paste the code below into your Grease Monkey (or Tamper Monkey in Chrom
     // ==/UserScript==
      
     (function(){
-    var regex = /(HPCC|IDE)-[0-9]+/g;
+    var regex = /(HPCC|IDE|HH)-[0-9]+/g;
      
     var black_tags = ["a", "script", "style", "textarea", "title", "option", "pre", "code"];
     var path = ".//text()[not(parent::" + black_tags.join(" or parent::") +")]";
