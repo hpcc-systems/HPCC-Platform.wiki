@@ -13,7 +13,7 @@ On Linux (Ubuntu 12.04):
 
 On Mac (Snow Leopard):
 
-    sudo port install bison flex binutils openldap icu xalanc zlib boost openssl
+    sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
 
 ## CMake
 
