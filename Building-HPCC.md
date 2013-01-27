@@ -31,6 +31,11 @@ If you're running a debug build, do:
     cd ~/hpcc/build
     cmake -DCMAKE_BUILD_TYPE:STRING=Debug ../src
 
+To build the client tools only, do:
+
+    cd ~/hpcc/build
+    cmake -DCLIENTTOOLS_ONLY=1 ../src
+
 CMake will check for necessary dependencis like binutils, boost regex, cppunit, pthreads, etc. If everything is correct, it'll create the necessary Makefiles and you're ready to build HPCC.
 
 ## Building
