@@ -3,17 +3,16 @@ Assuming you already have your git repository set up (see [[Git-step-by-step]]),
 ## Prerequisites
 
 The build process requires some additional packages:
-On Linux (Ubuntu 11.10):
-
-    sudo apt-get install g++ gcc make bison flex binutils-dev libldap2-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev
 
 On Linux (Ubuntu 12.04):
 
-    sudo apt-get install g++ gcc cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev
+    sudo apt-get install g++ gcc cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxalan110-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python2.7-dev libv8-dev openjdk-6-jdk 
 
 On Mac (Snow Leopard):
 
     sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
+
+You can disable some functionality in order to reduce the list of required components, if necessary.
 
 ## CMake
 
