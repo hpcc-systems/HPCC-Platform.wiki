@@ -92,3 +92,16 @@ Comment: If you have already pushed some of your changes to origin, and the reba
 ###(7) Generate Pull request
 
 Generate and Send out the pull request from github.com
+
+###(8) Fixing code after pull request has been rejected
+
+Having made changes to local code, amend the original commit: 
+
+	git commit -a --amend -s
+
+And force an update to origin:
+
+	git push -f origin
+
+Now you can refresh the pull request page in github...	
+
