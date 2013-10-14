@@ -10,10 +10,6 @@ The following is a list of potential changes which will hopefully fit the bill. 
 
 * gh-467 A new dataset operator for extracting subsets of a stream
 
-* New operator: DATASET(count, transform(COUNTER)).
-
-* Optimize NORMALIZE(dataset(row), <num>, transform) to use DATASET(count, transform)
-
 * Add a user flag to keyed joins to indicate order does not need to be preserved.
 
 * Better BETWEEN code.  Sometimes the test expression is calculated twice - e.g., EXP(SUM(values, LN(prob))) between 0.1 and 0.9
