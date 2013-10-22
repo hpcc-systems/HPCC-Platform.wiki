@@ -66,7 +66,7 @@ Stage the file locally
 ###(4) Commit
 Commit the file locally, sign the commit message with your username with the -s option
 
-	git commit -s -m "Bug: 1234 - pretend bug"
+	git commit -s -m "HPCC-1234 Pretend bug"
 
 ###(5) (Optional but recommended) Rebase
 
