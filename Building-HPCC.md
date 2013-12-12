@@ -16,7 +16,7 @@ The version of cmake that is in the Centos 6.4 repositories is too old, so you w
 
 On Linux (Fedora 19):
 
-    sudo yum install git gcc-c++ gcc make cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel
+    sudo yum install gcc-c++ gcc make cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel
 
 On Mac (Snow Leopard):
 
