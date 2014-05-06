@@ -40,6 +40,8 @@ or the equivalent for your distro.
     wget http://cran.r-project.org/src/contrib/RInside_0.2.10.tar.gz
     sudo R CMD INSTALL RInside_0.2.10.tar.gz
 
+On Ubuntu 14.04, use RInside_0.2.11 rather than 0.2.10.
+
 ## CMake
 
 When building with CMake, it is recommended to create a separate directory for the built files. You can create it either inside the source tree or outside, depends much on personal preference. I'll assume you're creating it outside. If your source is under, say, `~/hpcc/src`, create a build directory outside of the tree at `~/hpcc/build`.
