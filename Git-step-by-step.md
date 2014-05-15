@@ -35,6 +35,7 @@ Before making any changes, switch to master locally and download the latest from
 
 	git checkout master
 	git fetch upstream
+        git submodule update --init
 	git merge --ff-only upstream/master
 	git push origin master	
 
