@@ -33,14 +33,21 @@ On Mac (Snow Leopard):
 
 You can disable some functionality in order to reduce the list of required components, if necessary. Optional components, such as the plugins for interfacing to external languages, will be disabled automatically if the required libraries and headers are not found at build time.
 
-To install the prerequisites for building R support, use the following (Ubuntu 12.04)
-or the equivalent for your distro.
+Building with R Support:
+
+  To install the prerequisites for building R support, use the following for all distros (except Ubuntu 14.04):
 
     sudo apt-get install r-base r-cran-rcpp
-    wget http://cran.r-project.org/src/contrib/RInside_0.2.10.tar.gz
+    wget http://cran.r-project.org/src/contrib/Archive/RInside_0.2.10.tar.gz
     sudo R CMD INSTALL RInside_0.2.10.tar.gz
 
-On Ubuntu 14.04, use RInside_0.2.11 rather than 0.2.10.
+  To install the prerequisites for building R support on  Ubuntu 14.04:
+
+    sudo apt-get install r-base r-cran-rcpp
+    wget http://cran.r-project.org/src/contrib/RInside_0.2.11.tar.gz
+    sudo R CMD INSTALL RInside_0.2.11.tar.gz
+
+
 
 ## CMake
 
