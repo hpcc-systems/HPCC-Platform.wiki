@@ -50,12 +50,14 @@ Building with R Support:
 
 ## Get Latest Sources
 
-(See [[Git-step-by-step]]) for full instructions:
+(See [[Git-step-by-step]] for full instructions)
 
-   git fetch upstream
-   git checkout master
-   git pull
-   git submodule update --init --recursive 
+`
+git fetch upstream
+git checkout master
+git pull
+git submodule update --init --recursive
+`
 
 ## CMake
 
