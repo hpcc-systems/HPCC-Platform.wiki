@@ -48,6 +48,14 @@ Building with R Support:
     sudo R CMD INSTALL RInside_0.2.11.tar.gz
 
 
+## Get Latest Sources
+
+(See [[Git-step-by-step]]) for full instructions:
+
+   git fetch upstream
+   git checkout master
+   git pull
+   git submodule update --init --recursive 
 
 ## CMake
 
