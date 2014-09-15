@@ -52,12 +52,12 @@ Building with R Support:
 
 (See [[Git-step-by-step]] for full instructions)
 
-`
+```
 git fetch upstream
 git checkout master
 git pull
 git submodule update --init --recursive
-`
+```
 
 ## CMake
 
