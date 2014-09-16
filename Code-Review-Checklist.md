@@ -38,3 +38,10 @@ Functionality of the code.
 * Does it correctly handle boundary conditions?
 
 * Could it introduce any security issues?
+
+Miscellaneous
+* Does it use the accepted format for //MORE comments?
+
+* Does it introduce any trailing spaces?
+
+* Is the commit message free of typos?
