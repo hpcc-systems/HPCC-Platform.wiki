@@ -84,7 +84,7 @@ To build the client tools only, do:
 CMake will check for necessary dependencies like binutils, boost regex, cppunit, pthreads, etc. If everything is correct, it'll create the necessary Makefiles and you're ready to build HPCC.
 
 ####NOTE:
-For Ubuntu builds use libxslt in place of Xalan for xslt support. Specify -DUSE_LIBXSLT on the cmake command line.
+For Ubuntu builds, use libxslt in place of Xalan for xslt support. Specify -DUSE_LIBXSLT on the cmake command line.
 
 
 ## Building
