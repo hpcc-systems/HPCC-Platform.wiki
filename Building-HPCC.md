@@ -101,6 +101,10 @@ So, on a quad-core machine, the command you should type is:
 
     make -j6
 
+Alternatively you can call a build system agnostic variant (works with make, ninja, XCode, Visual Studio etc.)
+
+    cmake --build .
+
 That will make all binaries, libraries and scripts necessary to create the package.
 
 ## Creating a package
@@ -110,6 +114,10 @@ The recommended way to install HPCC in your machine (even for testing) is to use
 Just type:
 
     make package
+
+Ant the build system agnostic variant:
+
+    cmake --build . --target package
 
 and it'll create the appropriate package for you to install. The package will be inside the build directory.
 
