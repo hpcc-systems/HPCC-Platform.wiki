@@ -17,7 +17,7 @@ On Linux (Ubuntu 13.10):
 
 On Linux (Ubuntu 14.04):
 
-    sudo apt-get install g++ gcc make cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev libxalan-c-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python2.7-dev libv8-dev openjdk-6-jdk libapr1-dev libaprutil1-dev libiberty-dev
+    sudo apt-get install g++ gcc make cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python2.7-dev libv8-dev openjdk-6-jdk libapr1-dev libaprutil1-dev libiberty-dev
 
 
 On Linux (Centos 6.4):
@@ -35,6 +35,10 @@ On Mac (Snow Leopard):
     sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
 
 You can disable some functionality in order to reduce the list of required components, if necessary. Optional components, such as the plugins for interfacing to external languages, will be disabled automatically if the required libraries and headers are not found at build time.
+
+Optional dependencies:
+
+To build with support for all the plugins for third party embedded code, additional dependencies may be required. If not found, the system will default to skipping those components.
 
 Building with R Support:
 
@@ -87,8 +91,7 @@ To build the client tools only, do:
 CMake will check for necessary dependencies like binutils, boost regex, cppunit, pthreads, etc. If everything is correct, it'll create the necessary Makefiles and you're ready to build HPCC.
 
 ####NOTE:
-For Ubuntu builds, use libxslt in place of Xalan for xslt support. Specify -DUSE_LIBXSLT on the cmake command line.
-
+We default to using libxslt in place of Xalan for xslt support. Should you prefer to use libxalan, you can specify -DUSE_LIBXALAN on the cmake command line.
 
 ## Building
 
@@ -118,9 +121,11 @@ The HPCC package has dependencies built in, and your system might not have them 
 
 Install the package:
 
-    sudo dpkg -i hpccsystems-platform-community_3.3.0-1trunk-Debugnatty_amd64.deb
+    sudo dpkg -i hpccsystems-platform-community_6.0.0-trunk0trusty_amd64.deb
 
-And fix the dependencies:
+(note that the name of the package you just built will depend on the branch you checked out, the distro, and other options).
+
+Now fix any missing dependencies:
 
     sudo apt-get -f install
 
