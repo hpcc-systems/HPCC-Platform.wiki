@@ -39,9 +39,22 @@ Functionality of the code.
 
 * Could it introduce any security issues?
 
+Compatibility
+* If fixing a bug, could people be relying on the old behaviour?
+
+* Do we need to reference this change in the Redbook
+
+* Have we changed any interfaces that will break existing code? Do any interface versions need to be increased?
+
+* Is the level of change appropriate for the release being targeted?
+
 Miscellaneous
 * Does it use the accepted format for //MORE comments?
 
 * Does it introduce any trailing spaces?
 
 * Is the commit message free of typos?
+
+* Does the commit message title reference the right Jira ticket?
+
+* Is it targeting the right branch? Does the target build in the Jira ticket match the target branch?
