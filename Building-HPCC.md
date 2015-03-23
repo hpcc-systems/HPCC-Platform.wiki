@@ -51,8 +51,8 @@ Building with R Support:
   To install the prerequisites for building R support on  Ubuntu 14.04:
 
     sudo apt-get install r-base r-cran-rcpp
-    wget http://cran.r-project.org/src/contrib/RInside_0.2.12.tar.gz
-    sudo R CMD INSTALL RInside_0.2.12.tar.gz
+    wget http://cran.r-project.org/src/contrib/RInside_0.2.11.tar.gz
+    sudo R CMD INSTALL RInside_0.2.11.tar.gz
 
 
 ## Get Latest Sources
