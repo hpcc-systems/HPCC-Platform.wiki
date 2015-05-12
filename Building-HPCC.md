@@ -71,7 +71,7 @@ Alternatively, for a quick build, you can simply do..
 ```
 git clone [-b <branch name>] --recurse-submodules https://github.com/hpcc-systems/HPCC-Platform.git
 ```
-Where [-b <branch name>] denotes an optional argument.
+Where [ ] denotes an optional argument.
 
 
 ## CMake
