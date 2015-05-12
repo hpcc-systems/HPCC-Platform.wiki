@@ -66,6 +66,14 @@ git pull
 git submodule update --init --recursive
 ```
 
+Alternatively, for a quick build, you can simply do..
+
+```
+git clone [-b <branch name>] --recurse-submodules https://github.com/hpcc-systems/HPCC-Platform.git
+```
+Where [-b <branch name>] denotes an optional argument.
+
+
 ## CMake
 
 When building with CMake, it is recommended to create a separate directory for the built files. You can create it either inside the source tree or outside, depends much on personal preference. I'll assume you're creating it outside. If your source is under, say, `~/hpcc/src`, create a build directory outside of the tree at `~/hpcc/build`.
