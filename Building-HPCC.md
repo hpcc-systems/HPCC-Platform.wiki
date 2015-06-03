@@ -123,7 +123,7 @@ Just type:
 
     make package
 
-Ant the build system agnostic variant:
+And the build system agnostic variant:
 
     cmake --build . --target package
 
