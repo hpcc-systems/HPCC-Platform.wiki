@@ -85,22 +85,24 @@ For release builds, do:
     cd ~/hpcc/build
     cmake ../src
 
- Plugins
-    Make sure the build directory is cleared, target the normal platform
-      # cmake –D<Plugin Name>=ON ../HPCC-Platform
-      # make –j6 package
-    *these are the allowable names for plugin names;
-      CASSANDRAEMBED
-      REMBED
-      V8EMBED
-      MEMCACHED
-      PYEMBED
-      REDIS
-      JAVAEMBED
-      KAFKA
-      SQLITE3EMBED
-      MYSQLEMBED
+ 
+For Plugins, do:
 
+    Make sure the build directory is cleared, target the normal platform
+    # cmake –D<Plugin Name>=ON ../HPCC-Platform
+    # make –j6 package
+    *these are the allowable names for plugin names;
+    CASSANDRAEMBED
+    REMBED
+    V8EMBED
+    MEMCACHED
+    PYEMBED
+    REDIS
+    JAVAEMBED
+    KAFKA
+    SQLITE3EMBED
+    MYSQLEMBED
+  
 If you're running a debug build, do:
 
     cd ~/hpcc/build
