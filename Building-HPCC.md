@@ -113,6 +113,10 @@ To build the client tools only, do:
     cd ~/hpcc/build
     cmake -DCLIENTTOOLS_ONLY=1 ../src
 
+In some cases, users have found that when packaging for ubuntu, the dpkg-shlibdeps portion of the packaging adds an exceptional amount of time to the build process.  To turn this off (and to create a package without dynamic dependency generation) do:
+
+    cd ~/hpcc/build
+    cmake -DUSE_SHLIBDEPS=OFF ../src
 
 CMake will check for necessary dependencies like binutils, boost regex, cppunit, pthreads, etc. If everything is correct, it'll create the necessary Makefiles and you're ready to build HPCC.
 
