@@ -102,6 +102,10 @@ For Plugins, do:
     KAFKA
     SQLITE3EMBED
     MYSQLEMBED
+
+If testing during development and you want to include plugins (except R) in the package, do:
+    cd ~/hpcc/build
+    cmake -DTEST_PLUGINS=ON ../src
   
 If you're running a debug build, do:
 
