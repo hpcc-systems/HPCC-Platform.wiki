@@ -20,9 +20,11 @@ Say we're going to work on bug 1234, and the only file that needs to be changed 
 [if you don't find .gitconfig there in Windows 7, check/edit the "Start In" field in the Properties for your Git Bash icon]
 
 
-	#windows only
-        [core]
-	   autocrlf = true
+	[core]
+           #windows
+           autocrlf = true
+           #linux
+           autocrlf = input
 	   whitespace = trailing-space,tab-in-indent
 	[apply]
 	   whitespace = error
