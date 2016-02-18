@@ -17,9 +17,11 @@ Say we're going to work on bug 1234, and the only file that needs to be changed 
 
 0c: Your .gitconfig file (in ~/ for linux or \Users\<user> for windows 7) should contain the following:
 
-[if you don't .gitconfig there there in Windows 7, check/edit the "Start In" field in the Properties for your Git Bash icon]
+[if you don't find .gitconfig there in Windows 7, check/edit the "Start In" field in the Properties for your Git Bash icon]
 
-	[core]
+
+	#windows only
+        [core]
 	   autocrlf = true
 	   whitespace = trailing-space,tab-in-indent
 	[apply]
