@@ -30,6 +30,10 @@ On Linux (Fedora 19):
 
     sudo yum install gcc-c++ gcc make fedora-packager cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel
 
+On Linux (Fedora 23):
+
+    sudo yum install gcc-c++ gcc make fedora-packager cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel numactl-devel tbb-devel
+
 On Mac (Snow Leopard):
 
     sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
