@@ -47,4 +47,4 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
 4. The HPCC Systems RedBook Wiki (https://wiki.hpccsystems.com/display/hpcc/HPCC+Systems+Red+Book)
 
-Find out about issues, workarounds and recommended usage information to help you make the transition between releases easier to manage.
+   Find out about issues, workarounds and recommended usage information to help you make the transition between     releases easier to manage.
