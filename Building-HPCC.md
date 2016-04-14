@@ -5,7 +5,7 @@ Assuming you already have your git repository set up (see [[Git-step-by-step]]),
 The build process requires some additional packages:
 NodeJS (this is used to package the ECL Watch and related web pages):
 
-[https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager](https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager)
+[https://nodejs.org/en/download/package-manager/](https://nodejs.org/en/download/package-manager/)
 
 On Linux (Ubuntu 12.04):
 
