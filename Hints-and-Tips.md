@@ -47,6 +47,10 @@ Use the diffall tool to generate all difference between this branch, and its com
 
     bc="!f1() { git diffall `git mcommon`; }; f1;"
 
+Fast forward your local copy of a branch to match the origin branch
+
+    ff="!f1() { git merge origin/`git whoami` --ff-only; }; f1;"
+
 And if you really want a graphviz dependency view of your commits....
 
     graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
