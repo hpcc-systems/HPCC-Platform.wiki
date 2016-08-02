@@ -194,24 +194,30 @@ Use `hpcc-init start` and make sure there are no error messages. If everything w
 
 1. Check out sources (for example, to directory ~/hpcc)
 2. Create a build directory alongside your source
-3. export a DESTDIR which will act as the new root of your installation
-_      This must be done before you attempt to build makefiles for the project_
+3. export a DESTDIR which will act as the new root of your installation. _This must be done before you attempt to build makefiles for the project_
 4. To create makefiles and have the ability to run the applications as non-superuser, execute
-      cmake -DRUNTIME_USER=$USER ~/hpcc
+
+       cmake -DRUNTIME_USER=$USER ~/hpcc
 5. To build the makefiles just created above, run
-      make
+
+       make
 6. To install the project under DESTDIR, run
-      make install
+
+       make install
 7. To populate environment xml's and conf files necessary for running your development installation, run
-      make configure
+
+       make configure
 8. To start up the platform, execute all binaries and scripts under DESTDIR as a regular user, example
-      $DESTDIR/etc/init.d/hpcc-init start
+
+       $DESTDIR/etc/init.d/hpcc-init start
 9. All runtime files will be under $DESTDIR/var/{log,lib,run,lock}
-10. To patch your running installation, simply modify the source, and then from the build directory run
-      make install
-    Which will recompile any changes and only install files into the platform that have been modified
-11. Restart the platform (or specific component that had modifications), example
-      $DESTDIR/etc/init.d/hpcc-init restart
+10. To patch your running installation, simply modify the source, and then from the build directory.  Which will recompile any changes and only install files into the platform that have been modified.  Run
+
+       make install
+    
+11. Restart the platform (or specific component that had modifications), example   
+
+       $DESTDIR/etc/init.d/hpcc-init restart
 
 ## TODO
 
