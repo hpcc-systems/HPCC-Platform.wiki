@@ -204,6 +204,9 @@ Runtime User is generally your user name.  This will allow you to run the entire
 
 Runtime group is optional and is for environments like OSx where your Runtime User and Runtime Group aren't both set to your user name.
 
+Example:
+`cmake -DDESTDIR=$HOME/runtime -DRUNTIME_USER=$USER ../HPCC-Platform/`
+
 ## TODO
 
 - How to cross compile to other architectures
