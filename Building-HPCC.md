@@ -192,31 +192,17 @@ Use `hpcc-init start` and make sure there are no error messages. If everything w
 
 # To create a development installation on Linux
 
-1. Check out sources (for example, to directory ~/hpcc)
-2. Create a build directory alongside your source
-4. To create makefiles and have the ability to run the applications as non-superuser, execute
+Building a development installation for quick startup and debugging is very similar to the normal build process.  The only major difference are the flags passed to the invocation of cmake to build your make files.  There are two key cmake variables that must be set, and one optional depending on your environment.
 
-       cmake -DRUNTIME_USER=$USER -DDESTDIR=$HOME/runtime ~/hpcc
-5. To build the makefiles just created above, run
+DESTDIR=/home/user/path
+RUNTIME_USER=${USER}
+RUNTIME_GROUP=<my_alternate_group> (optional)
 
-       make
-6. To install the project under DESTDIR, run
+Destdir is used for the new root installation path of your build.  For instance if you set DESTDIR=/home/user/runtime, then everything will be laid down there as though it was root.  Then in order to start the platform, you simply need to call the hpcc-init script directly from /home/user/runtime/etc/init.d/hpcc-init.  It is important that you do not set the DESTDIR environment variable in your shell.  Allow cmake to handle DESTDIR, not the shell environment.
 
-       make install
-7. To populate environment xml's and conf files necessary for running your development installation, run
+Runtime User is generally your user name.  This will allow you to run the entire platform as your user instead of as root.  Running as root will mess up your runtime environment as certain files will be owned by root on creation instead of ${USER}.  Never run as root when doing a development build.
 
-       make configure
-8. To start up the platform, execute all binaries and scripts under DESTDIR as a regular user, example
-
-       $HOME/runtime/etc/init.d/hpcc-init start
-9. All runtime files will be under $HOME/runtime/var/{log,lib,run,lock}
-10. To patch your running installation, simply modify the source, and then from the build directory.  Which will recompile any changes and only install files into the platform that have been modified.  Run
-
-       make install
-    
-11. Restart the platform (or specific component that had modifications), example   
-
-       $DESTDIR/etc/init.d/hpcc-init restart
+Runtime group is optional and is for environments like OSx where your Runtime User and Runtime Group aren't both set to your user name.
 
 ## TODO
 
