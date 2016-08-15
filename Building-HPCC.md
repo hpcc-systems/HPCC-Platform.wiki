@@ -192,7 +192,7 @@ Use `hpcc-init start` and make sure there are no error messages. If everything w
 
 # To create a development installation on Linux
 
-Building a development installation for quick startup and debugging is very similar to the normal build process.  The only major difference are the flags passed to the invocation of cmake to build your make files.  There are two key cmake variables that must be set, and one optional depending on your environment.
+Building a development installation for quick startup and debugging is very similar to the normal build process.  The only major difference are the flags passed to the invocation of cmake to build your make files, and instead of doing a `make package` you run `make install` and `make configure`.  There are two key cmake variables that must be set, and one optional depending on your environment.
 
 DESTDIR=/home/user/path
 RUNTIME_USER=${USER}
@@ -205,7 +205,12 @@ Runtime User is generally your user name.  This will allow you to run the entire
 Runtime group is optional and is for environments like OSx where your Runtime User and Runtime Group aren't both set to your user name.
 
 Example:
+
 `cmake -DDESTDIR=$HOME/runtime -DRUNTIME_USER=$USER ../HPCC-Platform/`
+
+`make install #instead of make package`
+
+`make configure #populate environment files`
 
 ## TODO
 
