@@ -124,10 +124,11 @@ To build the client tools only, do:
     cd ~/hpcc/build
     cmake -DCLIENTTOOLS_ONLY=1 ../src
 
-To disable signing of the ecl standard library, do:
+To enable signing of the ecl standard library, insure you have a gpg private key loaded into your gpg keychain and do:
 
     cd ~/hpcc/build
-    cmake -DSIGN_MODULES=OFF ../src
+    # Add -DSIGN_MODULES_KEYID and -DSIGN_MODULES_PASSPHRASE if applicable
+    cmake -DSIGN_MODULES=ON ../src
 
 In some cases, users have found that when packaging for ubuntu, the dpkg-shlibdeps portion of the packaging adds an exceptional amount of time to the build process.  To turn this off (and to create a package without dynamic dependency generation) do:
 
