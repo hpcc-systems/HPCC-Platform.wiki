@@ -1,5 +1,14 @@
 The following is an aide memoire of some of the items that should be checked during code reviews.  It should be updated when we discover problems that should have been caught by the code review.  It may also serve as a list to check against before a pull request is submitted.
 
+General questions
+* Does the pull request contain tests, or details of how it was tested?
+
+* What could this change break?
+
+* What impact does it have on documentation?  Is there a JIRA?
+
+* Has the JIRA been updated to describe the issue, and the solution.
+
 Comprehensibility of the code.
 * Is the code readable?  (Indentation, variable names, etc.)
 
@@ -7,13 +16,7 @@ Comprehensibility of the code.
 
 * Does the patch contain commented out code?  If so why?
 
-* Are the public interfaces commented?
-
-* Does it have a documentation impact?  If so, does the pull request contain the documentation?
-
-* Are there test cases with the code? If not, why not?
-
-* Does the pull request mention which tests were performed?
+* Are the public interfaces and functions commented?
 
 Structure of the code.
 * Could some of the code be commoned up or use existing functions instead?
