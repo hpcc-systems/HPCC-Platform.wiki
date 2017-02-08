@@ -1,11 +1,20 @@
 The following is an aide memoire of some of the items that should be checked during code reviews.  It should be updated when we discover problems that should have been caught by the code review.  It may also serve as a list to check against before a pull request is submitted.
 
 General questions
-* Does the pull request contain tests, or details of how it was tested?
 
 * What impact does it have on documentation?  Is there a JIRA?
 
 * Has the JIRA been updated to describe the issue, and the solution.
+
+Testing
+
+* Does the pull request contain tests, or details of how it was tested?
+
+* Is a new unit test appropriate?
+
+* Has the compiler and performance regression suite been executed? 
+
+* Has the LN internal regression test been executed?
 
 Compatibility
 * What could this change break?
