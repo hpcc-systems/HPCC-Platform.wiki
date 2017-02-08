@@ -34,6 +34,8 @@ Miscellaneous
 
 * Does the commit message title reference the correct Jira ticket?
 
+* Are user (error, warning & informational) messages comprehendable (non-cryptic)?
+
 Comprehensibility of the code.
 * Is the code readable?  (Indentation, variable names, etc.)
 
