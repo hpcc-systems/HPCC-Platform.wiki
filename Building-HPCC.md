@@ -44,18 +44,22 @@ Optional dependencies:
 To build with support for all the plugins for third party embedded code, additional dependencies may be required. If not found, the system will default to skipping those components.
 
 Building with R Support:
+  First insure that the R language is installed on your system with:
+```
+sudo yum install -y R-core-devel
+```
+  or
+```
+sudo apt-get install r-base-dev
+```
 
-  To install the prerequisites for building R support, use the following for all distros (except Ubuntu 14.04):
-
-    sudo apt-get install r-base r-cran-rcpp
-    wget http://cran.r-project.org/src/contrib/Archive/RInside/RInside_0.2.10.tar.gz
-    sudo R CMD INSTALL RInside_0.2.10.tar.gz
-
-  To install the prerequisites for building R support on  Ubuntu 14.04:
-
-    sudo apt-get install r-base r-cran-rcpp
-    wget http://cran.r-project.org/src/contrib/RInside_0.2.12.tar.gz
-    sudo R CMD INSTALL RInside_0.2.12.tar.gz
+  To install the prerequisites for building R support, use the following for all distros:
+```
+wget https://cran.r-project.org/src/contrib/00Archive/Rcpp/Rcpp_0.12.1.tar.gz
+wget https://cran.r-project.org/src/contrib/00Archive/RInside/RInside_0.2.12.tar.gz
+wget http://cran.r-project.org/src/contrib/inline_0.3.14.tar.gz
+sudo R CMD INSTALL Rcpp_0.12.1.tar.gz RInside_0.2.12.tar.gz inline_0.3.14.tar.gz
+```
 
 Building CouchBase plugin:
   To install the prerequisites for libcouchbase, go to http://developer.couchbase.com/documentation/server/current/sdk/c/start-using-sdk.html and install the libcouchbase repo for your distribution.  Then add the libcouchbase libraries and headers to your system.
