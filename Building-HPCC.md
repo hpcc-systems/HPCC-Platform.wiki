@@ -43,7 +43,7 @@ Optional dependencies:
 
 To build with support for all the plugins for third party embedded code, additional dependencies may be required. If not found, the system will default to skipping those components.
 
-Building with R Support:
+##### Building with R Support:
 
   First insure that the R language is installed on your system.  For Ubuntu use `sudo apt-get install r-base-dev`.  For centos distributions use `sudo yum install -y R-core-devel`.
 
