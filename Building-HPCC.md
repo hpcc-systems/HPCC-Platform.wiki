@@ -7,10 +7,6 @@ NodeJS (this is used to package the ECL Watch and related web pages):
 
 [https://nodejs.org/en/download/package-manager/](https://nodejs.org/en/download/package-manager/)
 
-On Linux (Ubuntu 12.04):
-
-    sudo apt-get install g++ gcc make cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python2.7-dev libv8-dev openjdk-7-jdk libapr1-dev libaprutil1-dev libhiredis-dev libtbb-dev libnuma-dev libevent-dev libatlas-base-dev
-
 On Linux (Ubuntu 14.04):
 
     sudo apt-get install g++ gcc make cmake bison flex binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python2.7-dev libv8-dev openjdk-7-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev libevent-dev libatlas-base-dev python3-dev
@@ -23,12 +19,34 @@ On Linux (Ubuntu 17.04):
 
     sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs-legacy libevent-dev libatlas-base-dev libblas-dev libatlas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev
 
-On Linux (Centos 6.4):
+##### Centos Builds
+
+Regardless of which version of Centos you will be building on, it is suggested that you enable the EPEL repository 
+
+```sudo yum install -y epel-release```
+
+Centos 6.4:
 
     sudo yum install gcc-c++ gcc make bison flex binutils-devel openldap-devel libicu-devel libxslt-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel hiredis-devel numactl-devel libmysqlclient-dev libevent-devel tbb-devel atlas-devel python34
 
-The version of cmake that is in the Centos 6.4 repositories is too old, so you will need to download the source from www.cmake.org and build and install from source - this is quite straightforward.
+Centos 7:
 
+    sudo yum install gcc-c++ gcc make bison flex binutils-devel openldap-devel libicu-devel libxslt-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel hiredis-devel numactl-devel libmysqlclient-dev libevent-devel tbb-devel atlas-devel python34
+
+The version of cmake that is in the Centos 6 and 7 repositories is too old, so you will need to download the source from www.cmake.org and build and install from source - this is quite straightforward.
+
+###### Cmake build and installation example
+
+```
+wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+tar xzf cmake-3.7.2.tar.gz
+cd cmake-3.7.2
+./bootstrap
+make -j2
+sudo make install
+```
+
+##### Other Linux Distributions
 On Linux (Fedora 19):
 
     sudo yum install gcc-c++ gcc make fedora-packager cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel
