@@ -218,11 +218,12 @@ Use `hpcc-init start` and make sure there are no error messages. If everything w
 
 # To create a development installation on Linux
 
-Building a development installation for quick startup and debugging is very similar to the normal build process.  The only major difference are the flags passed to the invocation of cmake to build your make files, and instead of doing a `make package` you run `make install` and `make configure`.  There are two key cmake variables that must be set, and one optional depending on your environment.
+Building a development installation for quick startup and debugging is very similar to the normal build process.  The only major difference are the flags passed to the invocation of cmake to build your make files, and instead of doing a `make package` you run `make install` and `make configure`.  There are two key cmake variables that must be set, and some optional variables depending on the environment you're building in.
 
-DESTDIR=/home/user/path
-RUNTIME_USER=${USER}
-RUNTIME_GROUP=<my_alternate_group> (optional)
+    DESTDIR=/home/user/path
+    RUNTIME_USER=<my_user>
+    RUNTIME_GROUP=<my_alternate_group> (optional)
+    HOME_DIR=/path/to/alternate/home/directory (optional)
 
 Destdir is used for the new root installation path of your build.  For instance if you set DESTDIR=/home/user/runtime, then everything will be laid down there as though it was root.  Then in order to start the platform, you simply need to call the hpcc-init script directly from /home/user/runtime/etc/init.d/hpcc-init.  It is important that you do not set the DESTDIR environment variable in your shell.  Allow cmake to handle DESTDIR, not the shell environment.
 
@@ -230,13 +231,12 @@ Runtime User is generally your user name.  This will allow you to run the entire
 
 Runtime group is optional and is for environments like OSx where your Runtime User and Runtime Group aren't both set to your user name.
 
+The Home directory is a useful variable if you have the home path for your environment set to a non-standard location such as /mnt/disk1/home/my_user.  It is important to remember that the DESTDIR should most likely match this path in most situations.  If the HOME_DIR is standard, this will be done by default for you.  Otherwise look to manipulate this variable.
+
 Example:
 
-`cmake -DDESTDIR=$HOME/runtime -DRUNTIME_USER=$USER ../HPCC-Platform/`
-
-`make install #instead of make package`
-
-`make configure #populate environment files`
+    cmake -DDESTDIR=$HOME/runtime -DRUNTIME_USER=$USER ../HPCC-Platform/
+    make install #instead of make package, will also include configure target
 
 ## TODO
 
