@@ -1,10 +1,10 @@
 _There are several approaches to creating a development environment for ECL Watch, this page focuses on two of the common approaches_
 
 ## Remote Server / Local Development (no webpack)
-_Normal development setup with a remove server and local sources_
+_Normal development setup with a remote server and local (client) development machine_
 
-* Build + Deploy a HPCC Platform to a remote server (or VM) via the usual mechanism.
-* On a local client machine (Windows / OSX / Linux) ensure you have NodeJS 8.x (LTS) installed:
+* Build + Deploy a HPCC-Platform to a remote server (or VM) via the usual mechanisms.
+* On the local client machine (Windows / OSX / Linux) ensure you have NodeJS 8.x (LTS) installed:
 ```
 https://nodejs.org/en/
 ```
@@ -31,7 +31,7 @@ const debugServerIP = "192.168.3.22";
 ```
 npm run start:dev
 ```
-* Open a web browser and navigate to:  
+* Open a web browser and navigate to the development server:  
 ```
 http://localhost:8080/stub.htm?nopack=1
 ```
@@ -55,7 +55,7 @@ git submodule update --init --recursive
 cd ./esp/src
 npm install
 ```
-* Compile the local TypeScript files to JavaScript and create the initial build
+* Compile the local TypeScript files to JavaScript and create the initial build:
 ```
 npm run build
 ```
