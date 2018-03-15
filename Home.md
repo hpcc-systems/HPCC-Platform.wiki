@@ -56,15 +56,15 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
    If you find an issue and want to tell us about it, log the details using [JIRA](https://track.hpccsystems.com) (our Community Issue Tracker) so we know it exists and can triage it.
 
-7.  Training course in the ECL language
+7. Training course in the ECL language
 
    Sign up for an [online training course](https://hpccsystems.com/training#Classes). Our beginner courses which are free, are also a prerequisite for taking our more advanced courses.   
 
-8.  HPCC Systems Tech Talks
+8. HPCC Systems Tech Talks
 
    Our [Tech Talks](https://wiki.hpccsystems.com/display/hpcc/HPCC+Systems+Tech+Talks) are broadcast once a month live and recordings of previous Tech Talks are also available. Hear our community users and developers talk about how they use HPCC Systems and the features available. A wide range of topics are discussed. If you have something to share with the rest of the community, submit a talk title and brief abstract to techtalks@hpccsystems.com.
 
-9.  Read our Blog
+9. Read our Blog
 
    Find out about new releases, tips and tricks, how to use specific features, intern programs etc. [Our Blog](https://hpccsystems.com/blog) includes contributions from developers, community activists and contributors.
 
