@@ -4,7 +4,7 @@ Where to find help
 
 If you are new to the HPCC-Platform sources, you can find help in the following locations:
 
-1. sourcedoc.xml, Community Wiki
+1. sourcedoc.xml / Community Wiki
 
     sourcedoc.xml is maintained with the sources in docbook format, and can optionally be built into html as part of the make process. It's somewhat of a work in progress at present.
 
