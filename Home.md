@@ -68,6 +68,6 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
    Find out about new releases, tips and tricks, how to use specific features, intern programs etc. [Our Blog](https://hpccsystems.com/blog) includes contributions from developers, community activists and contributors.
 
-10.News and Events
+10 News and Events
 
    Subscribe to our [Developer Newsletter](https://hpccsystems.com/community/newsletters) from our website: Read our [News announcements](https://hpccsystems.com/about/news) and find out about [Events](https://hpccsystems.com/community#upcoming-events) we are hosting and/or attending.
