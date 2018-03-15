@@ -1,4 +1,4 @@
-Welcome to the HPCC-Platform wiki!
+Welcome to the HPCC Systems developer wiki!
 
 Where to find help
 
