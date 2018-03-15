@@ -56,7 +56,7 @@ If you are new to the HPCC-Platform sources, you can find help in the following 
 
    If you find an issue and want to tell us about it, log the details using [JIRA](https://track.hpccsystems.com) (our Community Issue Tracker) so we know it exists and can triage it.
 
-7. Training course in the ECL language
+7. Training courses for the ECL language
 
    Sign up for an [online training course](https://hpccsystems.com/training#Classes). Our beginner courses which are free, are also a prerequisite for taking our more advanced courses.   
 
