@@ -25,8 +25,9 @@ On Linux (Ubuntu 18.04):
 
 Additional information for building on Ubuntu 18.04
 
-1. get openssl-1.0.2o.tar.gz from https://www.openssl.org/source/
-2. unpack, build, and install:
+get openssl-1.0.2o.tar.gz from https://www.openssl.org/source/
+
+unpack, build, and install:
 
     ./config -fPIC shared
 
@@ -36,7 +37,7 @@ Additional information for building on Ubuntu 18.04
 
 This installs to /usr/local/ssl by default. 
 
-3. Build the platform with the following additional CMake options:
+Build the platform with the following additional CMake options:
 
     -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so -DICU_REQUIRES_CPP11=ON
 
