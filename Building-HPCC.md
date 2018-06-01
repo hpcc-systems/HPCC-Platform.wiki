@@ -30,9 +30,7 @@ get openssl-1.0.2o.tar.gz from https://www.openssl.org/source/
 unpack, build, and install:
 
     ./config -fPIC shared
-
     make
-
     make install
 
 This installs to /usr/local/ssl by default. 
