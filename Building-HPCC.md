@@ -39,7 +39,7 @@ Build the platform with the following additional CMake options:
 
     -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so -DICU_REQUIRES_CPP11=ON
 
-##### Centos Builds
+#### Centos Builds
 
 Regardless of which version of Centos you will be building on, it is suggested that you enable the EPEL repository 
 
