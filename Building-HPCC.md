@@ -21,9 +21,9 @@ On Linux (Ubuntu 17.10):
 
 On Linux (Ubuntu 18.04):
 
-    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl1.0-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl-openssl1.0-dev pkg-config libtool autotools-dev automake 
+    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl-openssl1.0-dev pkg-config libtool autotools-dev automake 
 
-Additional information for building on Ubuntu 18.04
+Additional information for building versions prior to 7.0 on Ubuntu 18.04
 
 get openssl-1.0.2o.tar.gz from https://www.openssl.org/source/
 
@@ -37,7 +37,7 @@ This installs to /usr/local/ssl by default.
 
 Build the platform with the following additional CMake options:
 
-    -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so -DICU_REQUIRES_CPP11=ON
+    -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so
 
 #### Centos Builds
 
