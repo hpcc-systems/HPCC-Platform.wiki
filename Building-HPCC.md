@@ -97,7 +97,7 @@ wget http://cran.r-project.org/src/contrib/inline_0.3.14.tar.gz
 sudo R CMD INSTALL Rcpp_0.12.1.tar.gz RInside_0.2.12.tar.gz inline_0.3.14.tar.gz
 ```
 
-Building CouchBase plugin:
+##### Building CouchBase plugin:
   To install the prerequisites for libcouchbase, go to http://developer.couchbase.com/documentation/server/current/sdk/c/start-using-sdk.html and install the libcouchbase repo for your distribution.  Then add the libcouchbase libraries and headers to your system.
 
 ##### Building with Spark support:
