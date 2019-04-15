@@ -109,6 +109,42 @@ sudo R CMD INSTALL Rcpp_0.12.1.tar.gz RInside_0.2.12.tar.gz inline_0.3.14.tar.gz
 * SPARK_HPCC_VERSION and WSCLIENT_VERSION select a specific version of spark-hpcc to fetch and build against
 * SPARK_HPCC_JAR and WSCLIENT_JAR absolute file paths for using local jars instead of downloading from maven central
 
+#### Building on windows
+
+From 7.4 the build system has been changed to make it easier to build on windows.  It is dependent on two other projects chocolatey and vcpkg for installing the dependencies:
+
+Install chocolatey:
+```
+https://chocolatey.org/install
+```
+
+Use that to install bison/flex:
+
+```
+choco install winflexbison3
+```
+
+Install vcpkg:
+
+```
+git clone https://github.com/Microsoft/vcpkg
+cd vcpkg
+bootstrap-vcpkg
+```
+
+Use vcpk to install various packages:
+```
+vcpkg install zlib
+vcpkg install boost
+vcpkg install icu
+vcpkg install libxslt
+vcpkg install tbb
+vcpkg install cppunit
+vcpkg install libarchive
+vcpkg install apr
+vcpkg install apr-util
+```
+
 ## Get Latest Sources
 
 (See [[Git-step-by-step]] for full instructions)
