@@ -132,7 +132,7 @@ cd vcpkg
 bootstrap-vcpkg
 ```
 
-Use vcpk to install various packages:
+Use vcpkg to install various packages:
 ```
 vcpkg install zlib
 vcpkg install boost
@@ -143,6 +143,10 @@ vcpkg install cppunit
 vcpkg install libarchive
 vcpkg install apr
 vcpkg install apr-util
+```
+You may need to force vcpkg to build the correct version, e.g. for 64bit:
+```
+vcpkg install zlib zlib:x64-windows
 ```
 
 ## Get Latest Sources
