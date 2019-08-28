@@ -245,7 +245,7 @@ That will make all binaries, libraries and scripts necessary to create the packa
 
 ## Creating a package
 
-The recommended way to install HPCC in your machine (even for testing) is to use distro packages. CMake has already detected your system, so it know whether to generate TGZ files, DEP or RPM packages.
+The recommended way to install HPCC in your machine (even for testing) is to use distro packages. CMake has already detected your system, so it know whether to generate TGZ files, DEB or RPM packages.
 
 Just type:
 
