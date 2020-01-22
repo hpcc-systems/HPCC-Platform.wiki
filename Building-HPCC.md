@@ -60,9 +60,9 @@ The version of cmake that is in the Centos 6 and 7 repositories is too old, so y
 ###### Cmake build and installation example
 
 ```
-wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
-tar xzf cmake-3.7.2.tar.gz
-cd cmake-3.7.2
+wget https://cmake.org/files/v3.7/cmake-3.16.3.tar.gz
+tar xzf cmake-3.16.3.tar.gz
+cd cmake-3.16.3
 ./bootstrap
 make -j2
 sudo make install
