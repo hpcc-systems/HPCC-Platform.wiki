@@ -3,7 +3,7 @@ Assuming you already have your git repository set up (see [[Git-step-by-step]]),
 ## Prerequisites
 
 The build process requires some additional packages:
-NodeJS (this is used to package ECL Watch and related web pages) - recommended version 8.x.x LTS:
+NodeJS (this is used to package ECL Watch and related web pages) - recommended version 10.x.x LTS:
 
 [https://nodejs.org/en/download/package-manager/](https://nodejs.org/en/download/package-manager/)
 
