@@ -1,6 +1,6 @@
 Say we're going to work on bug 1234, and the only file that needs to be changed is system/jlib/jfile.cpp
 
-###(0). Set up and configuration 
+### (0). Set up and configuration 
 
 0a: Install git and fork the hpcc-systems/HPCC-Platform project following the help.git guidelines:
 
@@ -33,7 +33,7 @@ And you should rename the file .git/hooks/pre-commit.sample in each of your loca
 
 Comments: 1 - with the steps in 0c the rules for trailing spaces and tabs will be checked before committing. You can also use git diff --check to do this explicitly before committing. 2 - please refer to the wiki page [[Preferred Git Settings]]
 
-###(1) Resync
+### (1) Resync
 
 Before making any changes, switch to master locally and download the latest from upstream
 
@@ -43,7 +43,7 @@ Before making any changes, switch to master locally and download the latest from
 	git merge --ff-only upstream/master
 	git push origin master	
 
-###(2) Branch
+### (2) Branch
 
 Create branch for the bug and switch to it
 
@@ -60,7 +60,7 @@ Create branch for the bug and switch to it
 
 ###...Make changes to the file....
 
-###(3) Stage
+### (3) Stage
 
 Stage the file locally
 
@@ -68,12 +68,12 @@ Stage the file locally
 
    Comment: If you add -a option to the commit command in step 4 below, this step is not necessary except for new files.
 
-###(4) Commit
+### (4) Commit
 Commit the file locally, sign the commit message with your username with the -s option
 
 	git commit -s -m "HPCC-1234 Pretend bug"
 
-###(5) (Optional but recommended) Rebase
+### (5) (Optional but recommended) Rebase
 
 If you have been working on the bug for a while and master is likely to have changed you should rebase your branch before pushing. This is optional, but is recommended to always do it before submitting a pull request because this will make it much more likely the branch will merge without problems.
 
@@ -84,7 +84,7 @@ If you have been working on the bug for a while and master is likely to have cha
 	git checkout bug1234
 	git rebase master
 
-###(6) Push
+### (6) Push
 
 Push the committed change to the remote fork
 
@@ -94,11 +94,11 @@ Comment: If you have already pushed some of your changes to origin, and the reba
 
 	git push origin +bug1234	
 
-###(7) Generate Pull request
+### (7) Generate Pull request
 
 Generate and Send out the pull request from github.com
 
-###(8) Fixing code after pull request has been rejected
+### (8) Fixing code after pull request has been rejected
 
 Having made changes to local code, amend the original commit: 
 
