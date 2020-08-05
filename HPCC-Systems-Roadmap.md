@@ -67,7 +67,7 @@ The following will provide an improved user experience:
 # Resources and Support
 * [Download HPCC Systems Bare Metal](https://hpccsystems.com/download) 
 * [View the Release Notes](https://hpccsystems.com/download/release-notes)
-* [Get the documentation](https://hpccsystems.com/training/documentation)
+* [Get the Documentation](https://hpccsystems.com/training/documentation)
 * [HPCC Systems Red Book](https://wiki.hpccsystems.com/display/hpcc/HPCC+Systems+Red+Book)
 * [HPCC Systems Blog](https://hpccsystems.com/blog)
 * [HPCC Systems Developer Newsletter](https://hpccsystems.com/community/newsletters)
