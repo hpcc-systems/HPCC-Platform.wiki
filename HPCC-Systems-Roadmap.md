@@ -1,13 +1,3 @@
-# Resources and Support
-* [Download HPCC Systems Bare Metal](https://hpccsystems.com/download)
-* [View the Release Notes](https://hpccsystems.com/download/release-notes)
-* [Get the documentation](https://hpccsystems.com/training/documentation)
-* [HPCC Systems Red Book](https://wiki.hpccsystems.com/display/hpcc/HPCC+Systems+Red+Book)
-* [HPCC Systems Blog](https://hpccsystems.com/blog)
-* [HPCC Systems Developer Newsletter](https://hpccsystems.com/community/newsletters)
-* [Training](https://hpccsystems.com/training)
-* [Developer Forums](https://hpccsystems.com/bb/)
-
 # Themes for 2020 include:
 ## New Cloud Native HPCC Systems
 Version 7.10.x is now available for users who want to test drive our new cloud native version. It is still very much under development and we don't recommend using it in production ready environments, but it is available for anyone who wants to look at what has been achieved so far, test it out and provide feedback using our [Community Issue Tracker](https://track.hpccsystems.com). To get up and running, you may find it useful to read the following blogs:
@@ -73,3 +63,13 @@ The following will provide an improved user experience:
 * Scriptable logging control
 * Productionalize Sybase security and other plugins as needed
 * New, decoupled transaction logging
+
+# Resources and Support
+* [Download HPCC Systems Bare Metal](https://hpccsystems.com/download) 
+* [View the Release Notes](https://hpccsystems.com/download/release-notes)
+* [Get the documentation](https://hpccsystems.com/training/documentation)
+* [HPCC Systems Red Book](https://wiki.hpccsystems.com/display/hpcc/HPCC+Systems+Red+Book)
+* [HPCC Systems Blog](https://hpccsystems.com/blog)
+* [HPCC Systems Developer Newsletter](https://hpccsystems.com/community/newsletters)
+* [Training](https://hpccsystems.com/training)
+* [Developer Forums](https://hpccsystems.com/bb/)
