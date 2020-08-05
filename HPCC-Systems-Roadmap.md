@@ -1,4 +1,4 @@
-# Themes for 2020 include:
+# Themes for 2020 include
 ## New Cloud Native HPCC Systems
 Version 7.10.x is now available for users who want to test drive our new cloud native version. It is still very much under development and we don't recommend using it in production ready environments, but it is available for anyone who wants to look at what has been achieved so far, test it out and provide feedback using our [Community Issue Tracker](https://track.hpccsystems.com). To get up and running, you may find it useful to read the following blogs:
 
