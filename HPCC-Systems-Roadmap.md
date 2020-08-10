@@ -35,8 +35,8 @@ The full list of available resources for our Cloud Native platform can be found 
 * Improved ECL Standard Library Cryptographic Module
 ## Machine Learning
 The following are scheduled to be completed this year:
-* Generalised Neural Networks Bundle (Version 2)
-* Latent Dirichlet Allocation (LDA) Bundle
+* Generalised Neural Networks Bundle ([Version 2](https://track.hpccsystems.com/browse/ML-452))
+* [Latent Dirichlet Allocation (LDA) Bundle](https://track.hpccsystems.com/browse/ML-299)
 * Graph Analysis Toolkit
 * Logistic Regression (Version 2) including Mulitnomial Classification
 ## Usability
