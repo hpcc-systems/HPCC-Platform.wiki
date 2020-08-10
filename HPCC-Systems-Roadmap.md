@@ -18,7 +18,7 @@ The full list of available resources for our Cloud Native platform can be found 
 * [Autoscale ROXIE](https://track.hpccsystems.com/browse/HPCC-22478)
 * HPCC Systems component fully qualified name DNS support
 * [Read from S3/Azure Blobs and other locations](https://track.hpccsystems.com/browse/HPCC-23383)
-* Security support including the integration of [key vaults](https://track.hpccsystems.com/browse/HPCC-24466) ([HASHICORPS](https://track.hpccsystems.com/browse/HPCC-21120), AZURE) for storing credentials
+* Security support including the integration of [key vaults](https://track.hpccsystems.com/browse/HPCC-24466) ([HASHICORPS](https://track.hpccsystems.com/browse/HPCC-21120), [AZURE](https://track.hpccsystems.com/browse/HPCC-23373)) for storing credentials
 * [ROXIE cache warming support](https://track.hpccsystems.com/browse/HPCC-16959)
 * [Data ingress support](https://track.hpccsystems.com/browse/HPCC-24067) (landing zone support)
 * [Cost tracking](https://track.hpccsystems.com/browse/HPCC-23422)
