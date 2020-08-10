@@ -38,7 +38,7 @@ The following are scheduled to be completed this year:
 * Generalised Neural Networks Bundle ([Version 2](https://track.hpccsystems.com/browse/ML-452))
 * [Latent Dirichlet Allocation (LDA) Bundle](https://track.hpccsystems.com/browse/ML-299)
 * Graph Analysis Toolkit
-* Logistic Regression (Version 2) including Mulitnomial Classification
+* Logistic Regression (Version 2) including [Multinomial Classification](https://track.hpccsystems.com/browse/ML-360)
 ## Usability
 The following will provide an improved user experience:
 * ECL Watch improvements to user preferences, navigation and the search facility
