@@ -11,12 +11,12 @@ The full list of available resources for our Cloud Native platform can be found 
 **Already included:**
 * Cloud native platform foundations
 * Kubernetes integration
-* Thor-on-demand
-* Container per process
+* [Thor on demand](https://track.hpccsystems.com/browse/HPCC-23367)
+* [Container per process](https://track.hpccsystems.com/browse/HPCC-12328)
 
 **Coming in versions later this year:**
 * [Autoscale ROXIE](https://track.hpccsystems.com/browse/HPCC-22478)
-* HPCC Systems component fully qualified name DNS support
+* [HPCC Systems component fully qualified name DNS support](https://track.hpccsystems.com/browse/HPCC-23303)
 * [Read from S3/Azure Blobs and other locations](https://track.hpccsystems.com/browse/HPCC-23383)
 * Security support including the integration of [key vaults](https://track.hpccsystems.com/browse/HPCC-24466) ([HASHICORPS](https://track.hpccsystems.com/browse/HPCC-21120), [AZURE](https://track.hpccsystems.com/browse/HPCC-23373)) for storing credentials
 * [ROXIE cache warming support](https://track.hpccsystems.com/browse/HPCC-16959)
