@@ -49,7 +49,7 @@ The following will provide an improved user experience:
 * Executing workflow items in parallel
 ## Connectivity
 * More data ingestion projects (i.e Parquet, etc) 
-* Simplified JSON/REST access (simplify URLs and root object formatting)
+* [Simplified JSON/REST access](HPCC-23801) (simplify URLs and root object formatting)
 * SOAPCALL/HTTPCALL Improvements including persistent connections and the use of secrets as credentials
 ## Visualizations
 * AVCC upgrading to version 2.x visualisations
@@ -57,10 +57,10 @@ The following will provide an improved user experience:
 ## VS Code ECL Plugin
 * Improvements to bring it in line with our ECL IDE feature set
 ## Dynamic ESDL
-* Enterprise integration framework support for database calls
+* [Enterprise integration framework support for database calls]( https://track.hpccsystems.com/browse/HPCC-24467)
 * Dynamic Integration Support (PROMISES)
 * Front end database integration (Query context/account data etc)
-* Scriptable logging control
+* [Scriptable logging control](https://track.hpccsystems.com/browse/HPCC-24425)
 * Productionalize Sybase security and other plugins as needed
 * New, decoupled transaction logging
 
