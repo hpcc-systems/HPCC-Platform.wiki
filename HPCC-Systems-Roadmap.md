@@ -41,12 +41,12 @@ The following are scheduled to be completed this year:
 * Logistic Regression (Version 2) including [Multinomial Classification](https://track.hpccsystems.com/browse/ML-360)
 ## Usability
 The following will provide an improved user experience:
-* ECL Watch improvements to user preferences, navigation and the search facility
+* ECL Watch improvements to [user preferences](https://track.hpccsystems.com/browse/HPCC-22940), [navigation](https://track.hpccsystems.com/browse/HPCC-23700) and the [search facility](https://track.hpccsystems.com/browse/HPCC-23702)
 * [More stats available via the Workunit Analysis Tool](https://track.hpccsystems.com/browse/HPCC-10377)
 * New monitoring capabilities
 * Self service
 * Improved data patterns support
-* Executing workflow items in parallel
+* [Executing workflow items in parallel](https://track.hpccsystems.com/browse/HPCC-23562)
 ## Connectivity
 * [More data ingestion projects](https://track.hpccsystems.com/browse/HPCC-20990) (i.e Parquet, etc) 
 * [Simplified JSON/REST access](HPCC-23801) (simplify URLs and root object formatting)
