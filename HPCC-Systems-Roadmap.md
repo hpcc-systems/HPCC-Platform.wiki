@@ -42,7 +42,7 @@ The following are scheduled to be completed this year:
 ## Usability
 The following will provide an improved user experience:
 * ECL Watch improvements to user preferences, navigation and the search facility
-* More stats available via the Workunit Analysis Tool
+* [More stats available via the Workunit Analysis Tool](https://track.hpccsystems.com/browse/HPCC-10377)
 * New monitoring capabilities
 * Self service
 * Improved data patterns support
