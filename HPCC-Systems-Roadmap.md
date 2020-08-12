@@ -48,7 +48,7 @@ The following will provide an improved user experience:
 * Improved data patterns support
 * Executing workflow items in parallel
 ## Connectivity
-* More data ingestion projects (i.e Parquet, etc) 
+* [More data ingestion projects](https://track.hpccsystems.com/browse/HPCC-20990) (i.e Parquet, etc) 
 * [Simplified JSON/REST access](HPCC-23801) (simplify URLs and root object formatting)
 * SOAPCALL/HTTPCALL Improvements including persistent connections and the use of secrets as credentials
 ## Visualizations
