@@ -26,13 +26,13 @@ The full list of available resources for our Cloud Native platform can be found 
 
 # Roadmap items that are relevant to both our bare metal and cloud platforms 
 ## Security
-* Encryption in transit (within clusters)
-* PKI
+* [Encryption in transit](https://track.hpccsystems.com/browse/HPCC-12140) (within clusters)
+* [PKI](https://track.hpccsystems.com/browse/HPCC-23396)
 * HPCC Systems component fully qualified name DNS support
 * Remote read
-* Secrets management
+* [Secrets management](https://track.hpccsystems.com/browse/HPCC-23394)
 * Improved authentication
-* Improved ECL Standard Library Cryptographic Module
+* [Improved ECL Standard Library Cryptographic Module](https://track.hpccsystems.com/browse/HPCC-22616)
 ## Machine Learning
 The following are scheduled to be completed this year:
 * Generalised Neural Networks Bundle ([Version 2](https://track.hpccsystems.com/browse/ML-452))
