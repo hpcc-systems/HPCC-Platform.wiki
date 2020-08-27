@@ -4,7 +4,7 @@ Assuming you already have your git repository set up (see [[Git-step-by-step]]),
 
 The build process requires some additional packages:
 
-* **NodeJS**:  Min v10.x.x, recommended v12.x.x (LTS): see [installing NodeJS](https://nodejs.org/en/download/package-manager/) for more information.
+* **NodeJS**:  v12.x.x (Current LTS): see [installing NodeJS](https://nodejs.org/en/download/package-manager/) for more information.
 
 On Linux (Ubuntu 20.04):
 
