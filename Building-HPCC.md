@@ -31,7 +31,7 @@ On Linux (Ubuntu 16.04):
 
 Additional information for building versions prior to 7.0 on Ubuntu 18.04
 
-get openssl-1.0.2o.tar.gz from https://www.openssl.org/source/
+get openssl-1.0.2o.tar.gz from [https://www.openssl.org/source/](https://www.openssl.org/source/openssl-1.0.2o.tar.gz)
 
 unpack, build, and install:
 
@@ -43,7 +43,7 @@ This installs to /usr/local/ssl by default.
 
 Build the platform with the following additional CMake options:
 
-    -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so
+    -DOPENSSL_CRYPTO_LIBRARY=/usr/local/ssl/lib/libcrypto.so -DOPENSSL_INCLUDE_DIR=/usr/local/ssl/include -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so
 
 #### Centos Builds
 
