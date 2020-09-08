@@ -55,6 +55,11 @@ And if you really want a graphviz dependency view of your commits....
 
     graphviz = "!f1() { git log --pretty='format:  %h -> { %p }' \"$@\" | sed 's/[0-9a-f][0-9a-f]*/\"&\"/g' ; }; f2() { git log --pretty='format:  \"%h\" [ label=\"%s\" ];' \"$@\"; }; echo 'digraph git {' ; f1; f2; echo '}'; "
 
+When you try to rebase your change based on one branch, for example master, onto another branch, if a file got changed in both base branches (most often version.cmake), you'll get a merge error. The fix is to only rebase your own latest change onto the destination branch:
+
+```
+git rebase —onto <destination_branch> HEAD^
+```
 
 ##Merging code from someone else's branch into your working branch##
 From time to time, it might be necessary to pull someone else's branch into your own.
