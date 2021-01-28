@@ -99,31 +99,28 @@ To build with support for all the plugins for third party embedded code, additio
 
 ###### Arch Linux Clienttools
 
-The following steps will allow for an individual to run Archlinux:latest and create a clienttools installation:
-`docker run -it archlinux
+The following are steps for building the tag community_7.12.22 in an Archlinux environment
+
+```
+# update packages and install build dependencies
 pacman -Syu --overwrite /usr/lib/libtraceevent.so.1
 pacman -S base-devel
-pacman -S devtools which wget gcc make bison binutils openldap \
+pacman -S devtools wget openldap nodejs npm \
 	icu libxslt libarchive boost openssl apr apr-util \
 	hiredis numactl mariadb libevent tbb libmemcached \
-	sqlite jdk8-openjdk r cmake nodejs npm flex cblas \
-	pkgconf
-pacman -S sudo vi
-useradd --create-home hpcc-build
-passwd
-usermod --append --groups wheel hpcc-build
-visudo
-# uncomment %wheel ALL=(ALL) ALL
-# save (:wq)
-su - hpcc-build
+	sqlite jdk8-openjdk r cmake cblas
+# fetch source
 cd
 git clone -b community_7.12.22-1 --single-branch https://github.com/hpcc-systems/HPCC-Platform.git --recursive
+# build
 mkdir build
 cd build
 cmake ../HPCC-Platform -DCLIENTTOOLS_ONLY=ON
 make -j4
+# install to /opt/HPCCSystems/7.12.22/clienttools and add to PATH
 sudo make install
-export PATH=${PATH}:/opt/HPCCSystems/7.12.22/clienttools/bin`
+export PATH=${PATH}:/opt/HPCCSystems/7.12.22/clienttools/bin
+```
 
 
 ##### Building with R Support:
