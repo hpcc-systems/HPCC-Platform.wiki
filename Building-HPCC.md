@@ -97,6 +97,35 @@ Optional dependencies:
 
 To build with support for all the plugins for third party embedded code, additional dependencies may be required. If not found, the system will default to skipping those components.
 
+###### Arch Linux Clienttools
+
+The following steps will allow for an individual to run Archlinux:latest and create a clienttools installation:
+`docker run -it archlinux
+pacman -Syu --overwrite /usr/lib/libtraceevent.so.1
+pacman -S base-devel
+pacman -S devtools which wget gcc make bison binutils openldap \
+	icu libxslt libarchive boost openssl apr apr-util \
+	hiredis numactl mariadb libevent tbb libmemcached \
+	sqlite jdk8-openjdk r cmake nodejs npm flex cblas \
+	pkgconf
+pacman -S sudo vi
+useradd --create-home hpcc-build
+passwd
+usermod --append --groups wheel hpcc-build
+visudo
+# uncomment %wheel ALL=(ALL) ALL
+# save (:wq)
+su - hpcc-build
+cd
+git clone -b community_7.12.22-1 --single-branch https://github.com/hpcc-systems/HPCC-Platform.git --recursive
+mkdir build
+cd build
+cmake ../HPCC-Platform -DCLIENTTOOLS_ONLY=ON
+make -j4
+sudo make install
+export PATH=${PATH}:/opt/HPCCSystems/7.12.22/clienttools/bin`
+
+
 ##### Building with R Support:
 
   First insure that the R language is installed on your system.  For Ubuntu use `sudo apt-get install r-base-dev`.  For centos distributions use `sudo yum install -y R-core-devel`.
