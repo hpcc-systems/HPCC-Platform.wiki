@@ -261,7 +261,7 @@ To enable signing of the ecl standard library, insure you have a gpg private key
     # Add -DSIGN_MODULES_KEYID and -DSIGN_MODULES_PASSPHRASE if applicable
     cmake -DSIGN_MODULES=ON ../src
 
-In some cases, users have found that when packaging for ubuntu, the dpkg-shlibdeps portion of the packaging adds an exceptional amount of time to the build process.  To turn this off (and to create a package without dynamic dependency generation) do:
+In some cases, users have found that when packaging for ubuntu, the dpkg-shlibdeps portion of the packaging adds an exceptional amount of time to the build process.  **This package will likely not run properly if installed on another system. Only use locally.**  To turn this off (and to create a package without dynamic dependency generation) do:
 
     cd ~/hpcc/build
     cmake -DUSE_SHLIBDEPS=OFF ../src
