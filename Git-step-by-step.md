@@ -4,8 +4,8 @@ Say we're going to work on bug 1234, and the only file that needs to be changed 
 
 0a: Install git and fork the hpcc-systems/HPCC-Platform project following the help.git guidelines:
 
-	http://help.github.com/win-set-up-git/
-	http://help.github.com/fork-a-repo/
+ * [Set up Git](http://help.github.com/win-set-up-git/)
+ * [Fork a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository)
 
 0b: Assuming git was installed and git remotes are setup:
 
