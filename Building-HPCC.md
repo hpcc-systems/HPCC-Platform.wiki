@@ -39,7 +39,7 @@ sudo apt-get update && sudo apt-get install -y mono-complete
 ```
 
 
-#### CentOS Builds
+### CentOS Builds
 
 CentOS 7 (EOL on June 30, 2024):
 
@@ -94,7 +94,7 @@ export Rcpp_package=Rcpp_0.12.19.tar.gz && export RInside_package=RInside_0.2.12
 ``` 
 
 
-##### Setup for Clienttools Only builds
+### Setup for Clienttools Only builds
 
 On Mac (Snow Leopard):
 
@@ -103,7 +103,7 @@ On Mac (Snow Leopard):
 On Windows:
 
 
-##### Building with Spark support:
+#### Spark dependencies (8.12 only)
   The following Cmake flags are useful for developers building 7.0.0+:
 * SPARK=ON enables building of the spark plugin package
 * INCLUDE_SPARK=ON includes the spark plugin in a platform build
