@@ -1,86 +1,70 @@
 Assuming you already have your git repository set up (see [[Git-step-by-step]]), you can build and install HPCC.
 
 ## Prerequisites
+The build process requires some additional packages. We now utilize vcpkg for library and major build tool dependencies.
 
-The build process requires some additional packages:
+We force 'out-of-source' builds. The developers environment should have a build directory alongside the cloned HPCC-Platform git repository.  Once vcpkg has generated it's build tools and libraries, we will have a vcpkg_installed directory alongside as well.
 
-* **NodeJS**:  v16.x.x (Current LTS): see [installing NodeJS](https://nodejs.org/en/download/package-manager/) for more information.
+### Ubuntu Distributions
 
-On Linux (Ubuntu 22.04):
+Ubuntu 24.04:
 
-    sudo apt install -y bison flex build-essential binutils-dev curl lsb-release libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev python3-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev pkg-config libtool autotools-dev automake libssl-dev git libcurl4-openssl-dev cmake libbsd-dev autoconf-archive
-
-On Linux (Ubuntu 20.04):
-
-    sudo apt-get install bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl4-openssl-dev pkg-config libtool autotools-dev automake libssl-dev autoconf-archive
-
-
-On Linux (Ubuntu 19.10):
-
-    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl4-openssl-dev pkg-config libtool autotools-dev automake libssl-dev autoconf-archive
-
-
-On Linux (Ubuntu 19.04):
-
-    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl4-openssl-dev pkg-config libtool autotools-dev automake libssl-dev autoconf-archive
-
-On Linux (Ubuntu 18.04):
-
-    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev nodejs libevent-dev libatlas-base-dev libblas-dev python3-dev default-libmysqlclient-dev libsqlite3-dev r-base-dev r-cran-rcpp r-cran-rinside r-cran-inline libmemcached-dev libcurl4-openssl-dev pkg-config libtool autotools-dev automake libssl-dev autoconf-archive
-
-
-On Linux (Ubuntu 16.04):
-
-    sudo apt-get install cmake bison flex build-essential binutils-dev libldap2-dev libcppunit-dev libicu-dev libxslt1-dev zlib1g-dev libboost-regex-dev libssl-dev libarchive-dev python-dev libv8-dev default-jdk libapr1-dev libaprutil1-dev libiberty-dev libhiredis-dev libtbb-dev libxalan-c-dev libnuma-dev libevent-dev libatlas-base-dev libblas-dev libatlas-dev python3-dev libcurl4-openssl-dev libtool autotools-dev automake autoconf-archive
-
-Additional information for building versions prior to 7.0 on Ubuntu 18.04
-
-get openssl-1.0.2o.tar.gz from [https://www.openssl.org/source/](https://www.openssl.org/source/openssl-1.0.2o.tar.gz)
-
-unpack, build, and install:
-
-    ./config -fPIC shared
-    make
-    make install
-
-This installs to /usr/local/ssl by default. 
-
-Build the platform with the following additional CMake options:
-
-    -DOPENSSL_CRYPTO_LIBRARY=/usr/local/ssl/lib/libcrypto.so -DOPENSSL_INCLUDE_DIR=/usr/local/ssl/include -DOPENSSL_LIBRARIES=/usr/local/ssl/lib/libssl.so -DOPENSSL_SSL_LIBRARY=/usr/local/ssl/lib/libssl.so
-
-#### Centos Builds
-
-Regardless of which version of Centos you will be building on, it is suggested that you enable the EPEL repository 
-
-```sudo yum install -y epel-release```
-
-CentOS 6.4:
-
-    sudo yum install gcc-c++ gcc make bison flex binutils-devel openldap-devel libicu-devel libxslt-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel hiredis-devel numactl-devel libmysqlclient-dev libevent-devel tbb-devel atlas-devel python34 R-core-devel R-Rcpp-devel R-inline R-RInside-devel nodejs libcurl-devel
-
-CentOS 7:
-
-    sudo yum install gcc-c++ gcc make bison flex binutils-devel openldap-devel libicu-devel libxslt-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel hiredis-devel numactl-devel mariadb-devel libevent-devel tbb-devel atlas-devel python34 libmemcached-devel sqlite-devel v8-devel python-devel python34-devel java-1.8.0-openjdk-devel R-core-devel R-Rcpp-devel R-inline R-RInside-devel nodejs cmake3 rpm-build libcurl-devel
-
-CentOS 8:
-
-Go into /etc/yum.repos.d/CentOS-PowerTools.repo and set `enable=0` to 1.  Then do a `sudo yum update` before installing the development packages needed for the system.
-
-    sudo yum install gcc-c++ gcc make bison flex binutils-devel openldap-devel libicu-devel libxslt-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel hiredis-devel numactl-devel mariadb-devel libevent-devel tbb-devel atlas-devel libmemcached-devel sqlite-devel python2-devel python3-devel java-1.8.0-openjdk-devel R-core-devel R-Rcpp-devel R-inline R-RInside-devel nodejs cmake3 rpm-build libcurl-devel
-
-The version of cmake that is in the Centos 6 and 7 repositories is too old, so you will need to install cmake3 and use that instead.  Alternatively you can download the source from www.cmake.org and build and install from source - this is quite straightforward.
-
-###### Cmake build and installation example
+```bash
+### install build utilities
+sudo apt-get update && sudo apt-get install -y --no-install-recommends apt-transport-https autoconf autoconf-archive automake autotools-dev binutils-dev bison build-essential ca-certificates curl dirmngr flex git gnupg groff-base libtool pkg-config software-properties-common tar unzip uuid-dev zip mono-complete
 
 ```
-wget https://cmake.org/files/v3.16/cmake-3.16.3.tar.gz
-tar xzf cmake-3.16.3.tar.gz
-cd cmake-3.16.3
-./bootstrap
-make -j2
+
+Ubuntu 22.04:
+
+```bash
+### install build utilities
+sudo apt-get update && sudo apt-get install -y --no-install-recommends apt-transport-https autoconf autoconf-archive automake autotools-dev binutils-dev bison build-essential ca-certificates curl dirmngr flex git gnupg groff-base libtool pkg-config software-properties-common tar unzip uuid-dev zip
+## install mono for vcpkg
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+sudo sh -c 'echo "deb https://download.mono-project.com/repo/ubuntu stable-focal main" > /etc/apt/sources.list.d/mono-official-stable.list'
+sudo apt-get update && sudo apt-get install -y mono-complete
+```
+    
+
+Ubuntu 20.04:
+
+```bash
+### install build utilities
+sudo apt-get update && sudo apt-get install -y --no-install-recommends apt-transport-https autoconf autoconf-archive automake autotools-dev binutils-dev bison build-essential ca-certificates curl dirmngr flex git gnupg groff-base libtool pkg-config software-properties-common tar unzip uuid-dev zip
+### install mono for vcpkg
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+sudo sh -c 'echo "deb https://download.mono-project.com/repo/ubuntu stable-focal main" > /etc/apt/sources.list.d/mono-official-stable.list'
+sudo apt-get update && sudo apt-get install -y mono-complete
+```
+
+
+#### CentOS Builds
+
+CentOS 7 (EOL on June 30, 2024):
+
+```bash
+### install build utilities
+sudo yum update -y
+sudo yum install -y centos-release-scl https://packages.endpointdev.com/rhel/7/os/x86_64/endpoint-repo.x86_64.rpm
+sudo yum group install -y "Development Tools"
+sudo yum install -y autoconf autoconf-archive automake curl git kernel-devel libtool perl-IPC-Cmd python3 tar unzip yum-utils zip
+sudo yum -y clean all
+sudo yum install -y devtoolset-11
+### set devtoolset-11 for future shell environments
+echo "source /opt/rh/devtoolset-11/enable" >> /etc/bashrc
+source /opt/rh/devtoolset-11/enable
+curl -o pkg-config-0.29.2.tar.gz https://pkg-config.freedesktop.org/releases/pkg-config-0.29.2.tar.gz && \
+    tar xvfz pkg-config-0.29.2.tar.gz
+pushd pkg-config-0.29.2
+./configure --prefix=/usr/local/pkg_config/0_29_2 --with-internal-glib
+make -j$(nproc)
 sudo make install
-```
+sudo ln -s /usr/local/pkg_config/0_29_2/bin/pkg-config /usr/local/bin/
+sudo mkdir /usr/local/share/aclocal
+sudo ln -s /usr/local/pkg_config/0_29_2/share/aclocal/pkg.m4 /usr/local/share/aclocal/
+``` 
+
 
 ##### Other Linux Distributions
 On Linux (Fedora 19):
