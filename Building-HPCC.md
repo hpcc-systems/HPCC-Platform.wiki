@@ -52,10 +52,13 @@ sudo yum install -y autoconf autoconf-archive automake curl git kernel-devel lib
 sudo yum -y clean all
 sudo yum install -y devtoolset-11
 ### set devtoolset-11 for future shell environments
-echo "source /opt/rh/devtoolset-11/enable" >> /etc/bashrc
+echo "source /opt/rh/devtoolset-11/enable" | sudo tee -a /etc/bashrc
 source /opt/rh/devtoolset-11/enable
-curl -o pkg-config-0.29.2.tar.gz https://pkg-config.freedesktop.org/releases/pkg-config-0.29.2.tar.gz && \
-    tar xvfz pkg-config-0.29.2.tar.gz
+
+cd ~
+
+### pkg-config
+curl -o pkg-config-0.29.2.tar.gz https://pkg-config.freedesktop.org/releases/pkg-config-0.29.2.tar.gz && tar xvfz pkg-config-0.29.2.tar.gz
 pushd pkg-config-0.29.2
 ./configure --prefix=/usr/local/pkg_config/0_29_2 --with-internal-glib
 make -j$(nproc)
@@ -63,68 +66,42 @@ sudo make install
 sudo ln -s /usr/local/pkg_config/0_29_2/bin/pkg-config /usr/local/bin/
 sudo mkdir /usr/local/share/aclocal
 sudo ln -s /usr/local/pkg_config/0_29_2/share/aclocal/pkg.m4 /usr/local/share/aclocal/
+popd
+
+### autoconf
+curl -o autoconf-2.71.tar.gz http://ftp.gnu.org/gnu/autoconf/autoconf-2.71.tar.gz && gunzip autoconf-2.71.tar.gz && tar xvf autoconf-2.71.tar && pushd autoconf-2.71 && ./configure && make -j$(nproc) && sudo make install
+
+### autoconf-archive
+curl -o autoconf-archive-2021.02.19.tar.xz http://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-2021.02.19.tar.xz && xz -d -v autoconf-archive-2021.02.19.tar.xz && tar xvf autoconf-archive-2021.02.19.tar && pushd autoconf-archive-2021.02.19 && ./configure && make -j$(nproc) && sudo make install && popd
+
+### automake
+curl -o automake-1.16.5.tar.gz http://ftp.gnu.org/gnu/automake/automake-1.16.5.tar.gz && tar xvzf automake-1.16.5.tar.gz && pushd automake-1.16.5 && ./configure && make -j$(nproc) && sudo make install && popd
+
+### libtool
+curl -o libtool-2.4.6.tar.gz http://ftp.jaist.ac.jp/pub/GNU/libtool/libtool-2.4.6.tar.gz && tar xvfz libtool-2.4.6.tar.gz && pushd libtool-2.4.6 && ./configure --prefix=/usr/local/libtool/2_4_6 && make -j$(nproc) && sudo make install && popd
+
+### symlinks
+sudo ln -s /usr/local/libtool/2_4_6/bin/libtool /usr/local/bin/ && sudo ln -s /usr/local/libtool/2_4_6/bin/libtoolize /usr/local/bin/ && sudo ln -s /usr/local/libtool/2_4_6/include/libltdl /usr/local/include/ && sudo ln -s /usr/local/libtool/2_4_6/include/ltdl.h /usr/local/include/ && sudo ln -s /usr/local/libtool/2_4_6/lib/libltdl.a /usr/local/lib/ && sudo ln -s /usr/local/libtool/2_4_6/lib/libltdl.la /usr/local/lib/ && sudo ln -s /usr/local/libtool/2_4_6/lib/libltdl.so /usr/local/lib/ && sudo ln -s /usr/local/libtool/2_4_6/lib/libltdl.so.7 /usr/local/lib/ && sudo ln -s /usr/local/libtool/2_4_6/lib/libltdl.so.7.3.1 /usr/local/lib/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/libtool.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/ltargz.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/ltdl.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/lt~obsolete.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/ltoptions.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/ltsugar.m4 /usr/local/share/aclocal/ && sudo ln -s /usr/local/libtool/2_4_6/share/aclocal/ltversion.m4 /usr/local/share/aclocal/
+
+### fetch mono
+sudo yum-config-manager --add-repo http://download.mono-project.com/repo/centos/ && sudo yum clean all && sudo yum makecache && sudo rpm --import "http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF" && sudo yum install -y mono-complete && sudo yum -y clean all
+
+### extras with epel-release
+sudo yum makecache && sudo yum install -y wget epel-release java-11-openjdk-devel python3-devel wget && sudo yum update -y && sudo yum install -y ccache R-core-devel && sudo yum -y clean all
+
+### R dependencies
+export Rcpp_package=Rcpp_0.12.19.tar.gz && export RInside_package=RInside_0.2.12.tar.gz && wget https://cran.r-project.org/src/contrib/Archive/Rcpp/${Rcpp_package} && wget https://cran.r-project.org/src/contrib/Archive/RInside/${RInside_package} && sudo R CMD INSTALL ${Rcpp_package} ${RInside_package} && rm -f ${Rcpp_package} ${RInside_package}
 ``` 
 
 
-##### Other Linux Distributions
-On Linux (Fedora 19):
-
-    sudo yum install gcc-c++ gcc make fedora-packager cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel
-
-On Linux (Fedora 23):
-
-    sudo dnf install gcc-c++ gcc make fedora-packager cmake bison flex binutils-devel openldap-devel libicu-devel  xerces-c-devel xalan-c-devel libarchive-devel boost-devel openssl-devel apr-devel apr-util-devel numactl-devel tbb-devel libxslt-devel nodejs
+##### Setup for Clienttools Only builds
 
 On Mac (Snow Leopard):
 
     sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
 
-You can disable some functionality in order to reduce the list of required components, if necessary. Optional components, such as the plugins for interfacing to external languages, will be disabled automatically if the required libraries and headers are not found at build time.
+On Windows:
 
-Optional dependencies:
-
-To build with support for all the plugins for third party embedded code, additional dependencies may be required. If not found, the system will default to skipping those components.
-
-###### Arch Linux Clienttools
-
-The following are steps for building the tag community_7.12.22 in an Archlinux environment
-
-```
-# update packages and install build dependencies
-pacman -Syu --overwrite /usr/lib/libtraceevent.so.1
-pacman -S base-devel
-pacman -S devtools wget openldap nodejs npm \
-	icu libxslt libarchive boost openssl apr apr-util \
-	hiredis numactl mariadb libevent tbb libmemcached \
-	sqlite jdk8-openjdk r cmake cblas
-# fetch source
-cd
-git clone -b community_7.12.22-1 --single-branch https://github.com/hpcc-systems/HPCC-Platform.git --recursive
-# build
-mkdir build
-cd build
-cmake ../HPCC-Platform -DCLIENTTOOLS_ONLY=ON
-make -j4
-# install to /opt/HPCCSystems/7.12.22/clienttools and add to PATH
-sudo make install
-export PATH=${PATH}:/opt/HPCCSystems/7.12.22/clienttools/bin
-```
-
-
-##### Building with R Support:
-
-  First insure that the R language is installed on your system.  For Ubuntu use `sudo apt-get install r-base-dev`.  For centos distributions use `sudo yum install -y R-core-devel`.
-
-  To install the prerequisites for building R support, use the following for all distros:
-```
-wget https://cran.r-project.org/src/contrib/00Archive/Rcpp/Rcpp_0.12.1.tar.gz
-wget https://cran.r-project.org/src/contrib/00Archive/RInside/RInside_0.2.12.tar.gz
-wget http://cran.r-project.org/src/contrib/inline_0.3.14.tar.gz
-sudo R CMD INSTALL Rcpp_0.12.1.tar.gz RInside_0.2.12.tar.gz inline_0.3.14.tar.gz
-```
-
-##### Building CouchBase plugin:
-  To install the prerequisites for libcouchbase, go to http://developer.couchbase.com/documentation/server/current/sdk/c/start-using-sdk.html and install the libcouchbase repo for your distribution.  Then add the libcouchbase libraries and headers to your system.
 
 ##### Building with Spark support:
   The following Cmake flags are useful for developers building 7.0.0+:
