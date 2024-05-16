@@ -304,3 +304,7 @@ Example:
 
 - How to cross compile to other architectures
 - More Windows details
+
+## 7 Series and Earlier builds
+
+For older builds, please refer to [this](https://github.com/hpcc-systems/HPCC-Platform/wiki/Building-HPCC/13dff4d3fb63ecbd2e6b15ddfb82538d9c0f15e0) point in the documents history. 
