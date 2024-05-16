@@ -1,9 +1,11 @@
-Assuming you already have your git repository set up (see [[Git-step-by-step]]), you can build and install HPCC.
+Assuming you already have your git repository set up (see [[Git-step-by-step]]), you can build and install the HPCCSystems Platform and clienttools.
+
+
+We force 'out-of-source' builds. The developers environment should have a build directory alongside the cloned HPCC-Platform git repository.  Once vcpkg has generated it's build tools and libraries, we will have a vcpkg_installed directory alongside as well.
+
 
 ## Prerequisites
 The build process requires some additional packages. We now utilize vcpkg for library and major build tool dependencies.
-
-We force 'out-of-source' builds. The developers environment should have a build directory alongside the cloned HPCC-Platform git repository.  Once vcpkg has generated it's build tools and libraries, we will have a vcpkg_installed directory alongside as well.
 
 ### Ubuntu Distributions
 
@@ -93,85 +95,56 @@ sudo yum makecache && sudo yum install -y wget epel-release java-11-openjdk-deve
 export Rcpp_package=Rcpp_0.12.19.tar.gz && export RInside_package=RInside_0.2.12.tar.gz && wget https://cran.r-project.org/src/contrib/Archive/Rcpp/${Rcpp_package} && wget https://cran.r-project.org/src/contrib/Archive/RInside/${RInside_package} && sudo R CMD INSTALL ${Rcpp_package} ${RInside_package} && rm -f ${Rcpp_package} ${RInside_package}
 ``` 
 
+Rockylinux 8:
+
+```bash
+### install build utilities
+sudo dnf install -y 'dnf-command(config-manager)' && sudo dnf config-manager --set-enabled powertools && sudo dnf update -y && sudo dnf install -y --allowerasing autoconf autoconf-archive automake bison curl flex git libtool perl-IPC-Cmd python3 tar unzip zip && sudo dnf clean all
+
+sudo dnf install -y gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-annocheck gcc-toolset-12-annobin-plugin-gcc
+
+echo "source /opt/rh/gcc-toolset-12/enable" | sudo tee -a /etc/bashrc
+source /opt/rh/gcc-toolset-12/enable
+
+### install mono for vcpkg
+sudo rpmkeys --import "http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF" && sudo dnf config-manager --add-repo http://download.mono-project.com/repo/centos8-stable/ && sudo dnf clean all && sudo dnf makecache && sudo dnf install -y mono-complete
+
+sudo yum remove -y python3.11 java-1.* && yum install -y java-11-openjdk-devel python3-devel epel-release && sudo yum update -y && sudo yum install -y ccache R-core-devel R-Rcpp-devel R-RInside-devel && sudo yum -y clean all
+```
+
 
 ### Setup for Clienttools Only builds
 
-On Mac (Snow Leopard):
+On OSX (macos-12):
 
-    sudo port install bison flex binutils openldap icu xalanc zlib boost openssl libarchive
+```bash
+brew install bison flex pkg-config autoconf autoconf-archive automake libtool cmake openjdk@11
+```
 
 On Windows:
 
-
-#### Spark dependencies (8.12 only)
-  The following Cmake flags are useful for developers building 7.0.0+:
-* SPARK=ON enables building of the spark plugin package
-* INCLUDE_SPARK=ON includes the spark plugin in a platform build
-* SUPPRESS_SPARK=ON suppresses the building of a spark plugin in an INCLUDE_PLUGINS=ON build with the platform
-* SPARK_URL select a specific version of spark to build against
-* SPARK_HPCC_VERSION and WSCLIENT_VERSION select a specific version of spark-hpcc to fetch and build against
-* SPARK_HPCC_JAR and WSCLIENT_JAR absolute file paths for using local jars instead of downloading from maven central
-
-#### Building on windows
-
-From 7.4 the build system has been changed to make it easier to build on windows.  It is dependent on two other projects chocolatey and vcpkg for installing the dependencies:
-
-Install chocolatey:
-```
-https://chocolatey.org/install
-```
-
-Use that to install bison/flex:
-
-```
-choco install winflexbison3
-```
-
-Install vcpkg:
-
-```
-git clone https://github.com/Microsoft/vcpkg
-cd vcpkg
-bootstrap-vcpkg
-```
-
-Use vcpkg to install various packages:
-```
-vcpkg install zlib
-vcpkg install boost
-vcpkg install icu
-vcpkg install libxslt
-vcpkg install tbb
-vcpkg install cppunit
-vcpkg install libarchive
-vcpkg install apr
-vcpkg install apr-util
-```
-You may need to force vcpkg to build the correct version, e.g. for 64bit:
-```
-vcpkg install zlib zlib:x64-windows
-```
+placeholder
 
 ## Get Latest Sources
 
 (See [[Git-step-by-step]] for full instructions)
 
-```
-git fetch upstream
-git checkout master
-git pull
-git submodule update --init --recursive
-```
-
-Alternatively, for a quick build, you can simply do..
-
-```
-git clone [-b <branch name>] --recurse-submodules https://github.com/hpcc-systems/HPCC-Platform.git
+```bash
+git clone [-b <branch name>] --recursive https://github.com/hpcc-systems/HPCC-Platform.git
 ```
 Where [ ] denotes an optional argument.
 
 
-## CMake
+## Build vcpkg libraries and tools
+
+Within the freshly fetched HPCC-Platform repository, there is submodule of vcpkg.  Using this submodule we will create our build libraries for linking, and build tools
+
+
+
+
+
+
+
 
 The minimum version of Cmake required to build the HPCC Platform is 3.3.2 on Linux.  If your system does not supply an adequate version of cmake in its repositories, you may download it [here at cmake.org](https://cmake.org/download/).
 
