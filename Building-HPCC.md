@@ -137,28 +137,45 @@ Where [ ] denotes an optional argument.
 
 ## Build vcpkg libraries and tools
 
-Within the freshly fetched HPCC-Platform repository, there is submodule of vcpkg.  Using this submodule we will create our build libraries for linking, and build tools
+Within the freshly fetched HPCC-Platform repository, there is submodule of vcpkg.  Using this submodule we will create our build libraries for linking, and build tools.
 
+In this example we will be working as a non-root user, under our home directory. We will have a HPCC-Platform repository cloned with the appropriate branch that we want to build checked out, and have run a `git submodule update --init --recursive` to ensure that the vcpkg submodule within that branch is set to the correct HEAD.
 
+The following commands will create a ~/vcpkg_installed directory containing libraries for linking in our final build. They will be referenced later when invoking cmake.
 
+```bash
+### setup environment variables
+export VCPKG_BINARY_SOURCES="clear;nuget,Github,readwrite"
+export VCPKG_NUGET_REPOSITORY=https://github.com/hpcc-systems/vcpkg
 
+pushd ~/HPCC-Platform/vcpkg
+./bootstrap-vcpkg.sh
+mono `./vcpkg fetch nuget | tail -n 1` sources add -name "Github" -source "https://nuget.pkg.github.com/hpcc-systems/index.json"
+./vcpkg install --x-abi-tools-use-exact-versions --x-install-root=~/vcpkg_installed --triplet=x64-linux-dynamic
+```
 
+To generate build tools such as cmake, ninja and node:
 
+```bash
+pushd ~/HPCC-Platform/vcpkg
+mkdir -p ~/tools/{cmake,ninja,node}
+cp -r $(dirname $(dirname `./vcpkg fetch cmake | tail -n 1`))/* ~/tools/cmake
+cp -r $(dirname $(dirname `./vcpkg fetch ninja | tail -n 1`))/* ~/tools/ninja
+cp -r $(dirname $(dirname `./vcpkg fetch node | tail -n 1`))/* ~/tools/node
 
+### manual install on system
+sudo cp -rs ~/tools/cmake/bin /usr/local/ && sudo cp -rs ~/tools/cmake/share /usr/local/ && sudo ln -s ~/tools/ninja/ninja /usr/local/bin/ninja && sudo cp -rs ~/tools/node/bin /usr/local/ && sudo cp -rs ~/tools/node/include /usr/local/ && sudo cp -rs ~/tools/node/lib /usr/local/ && sudo cp -rs ~/tools/node/share /usr/local/
+```
 
-The minimum version of Cmake required to build the HPCC Platform is 3.3.2 on Linux.  If your system does not supply an adequate version of cmake in its repositories, you may download it [here at cmake.org](https://cmake.org/download/).
+## Build from source
 
-When building with CMake, it is recommended to create a separate directory for the built files. You can create it either inside the source tree or outside, depends much on personal preference. I'll assume you're creating it outside. If your source is under, say, `~/hpcc/src`, create a build directory outside of the tree at `~/hpcc/build`.
+An out of source build is required.  Setup a build directory for the generated build files and artifacts.
 
-Now you need to run CMake to populate your build directory with Makefiles and special configuration to build HPCC, packages, tests, etc.
+```bash
+mkdir -p ~/build
+cmake -S ~/HPCC-Platform -B ~/build -DVCPKG_FILES_DIR=~
+```
 
-For release builds, do:
-
-    cd ~/hpcc/build
-    cmake ../src
-
- 
-For Plugins, do:
 
     Make sure the build directory is cleared, target the normal platform
     # cmake –D<Plugin Name>=ON ../HPCC-Platform
