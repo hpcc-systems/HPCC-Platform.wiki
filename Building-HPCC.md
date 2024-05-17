@@ -211,7 +211,6 @@ These are the allowable names for plugin names;
 * REMBED
 * SQLITE3EMBED
 * SQS
-* V8EMBED
 * WASMEMBED
 
 
