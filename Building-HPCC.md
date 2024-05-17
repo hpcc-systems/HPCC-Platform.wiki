@@ -171,15 +171,26 @@ sudo cp -rs ~/tools/cmake/bin /usr/local/ && sudo cp -rs ~/tools/cmake/share /us
 
 An out of source build is required.  Setup a build directory for the generated build files and artifacts.
 
+All named variables are preceeded by -D. So for example, -DCMAKE_BUILD_TYPE=Debug
+-S is the source code directory
+-B build location
+VCPKG_FILES_DIR is the directory vcpkg_installed is located in. In this tutorial it is assumed to be the home directory
+CMAKE_BUILD_TYPE by default is RelWithDebInfo. Options are Release, RelWithDebInfo, Debug
+VCPKG_TARGET_TRIPLET is the library triplet for your os. Default is x64-linux-dynamic. Centos7 is centos-7-dynamic. AmazonLinux is x64-amazonlinux-dynamic.
+CONTAINERIZED uses different logic for startup, with optimizations for running in cloud environments. Default is OFF
+CPACK_STRIP_FILES can strip excess symbols from files for packaging. Default is OFF
+
+
+An example invocation of cmake
 ```bash
 mkdir -p ~/build
-cmake -S ~/HPCC-Platform -B ~/build -DVCPKG_FILES_DIR=~
+cmake -S ~/HPCC-Platform -B ~/build -DVCPKG_FILES_DIR=~ -DUSE_OPTIONAL=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONTAINERIZED=OFF -DCPACK_STRIP_FILES=OFF
+#make all targets and output package, with all available threads
+cmake --build ~/build --parallel $(nproc) --target package
 ```
 
-
-    Make sure the build directory is cleared, target the normal platform
-    # cmake –D<Plugin Name>=ON ../HPCC-Platform
-    # make –j6 package
+#### plugins
+For Plugins, set the -DPLUGIN= variable.
     *these are the allowable names for plugin names;
     CASSANDRAEMBED
     REMBED
@@ -192,15 +203,7 @@ cmake -S ~/HPCC-Platform -B ~/build -DVCPKG_FILES_DIR=~
     SQLITE3EMBED
     MYSQLEMBED
 
-If testing during development and you want to include plugins (except R) in the package, do:
-    cd ~/hpcc/build
-    cmake -DTEST_PLUGINS=ON ../src
-  
-If you're running a debug build, do:
-
-    cd ~/hpcc/build
-    cmake -DCMAKE_BUILD_TYPE:STRING=Debug ../src
-
+#### Clienttools
 To build the client tools only, do:
 
     cd ~/hpcc/build
