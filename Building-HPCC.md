@@ -190,18 +190,30 @@ cmake --build ~/build --parallel $(nproc) --target package
 ```
 
 #### plugins
-For Plugins, set the -DPLUGIN= variable.
-    *these are the allowable names for plugin names;
-    CASSANDRAEMBED
-    REMBED
-    V8EMBED
-    MEMCACHED
-    PYEMBED
-    REDIS
-    JAVAEMBED
-    KAFKA
-    SQLITE3EMBED
-    MYSQLEMBED
+To build an individual plugin package, set the -DPLUGIN= variable.
+To include all plugins in a platform build, set the -DINCLUDE_PLUGINS=ON variable.
+To include individual plugins in a platform build, set -DINCLUDE_<plugin-name>=ON for each desired plugin. Example: -DINCLUDE_JAVAEMBED=ON.
+
+These are the allowable names for plugin names;
+
+* CASSANDRAEMBED
+* COUCHBASEEMBED
+* ECLBLAS
+* H3
+* JAVAEMBED
+* KAFKA
+* MEMCACHED
+* MONGODBEMBED
+* MYSQLEMBED
+* NLP
+* PARQUETEMBED
+* REDIS
+* REMBED
+* SQLITE3EMBED
+* SQS
+* V8EMBED
+* WASMEMBED
+
 
 #### Clienttools
 To build the client tools only, do:
