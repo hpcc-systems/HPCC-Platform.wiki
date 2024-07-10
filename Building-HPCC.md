@@ -7,6 +7,10 @@ We force 'out-of-source' builds. The developers environment should have a build 
 ## Prerequisites
 The build process requires some additional packages. We now utilize vcpkg for library and major build tool dependencies.
 
+### All environments
+
+**NodeJS**: We recommend the current LTS version (20.x.x at time of writing): see [installing NodeJS](https://nodejs.org/en/download/package-manager/) for more information.
+
 ### Ubuntu Distributions
 
 Ubuntu 24.04:
