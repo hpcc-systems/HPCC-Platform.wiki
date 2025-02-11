@@ -119,10 +119,16 @@ sudo yum remove -y python3.11 java-1.* && yum install -y java-11-openjdk-devel p
 
 ### Setup for Clienttools Only builds
 
-On OSX (macos-12):
+On OSX (macos-13):
 
 ```bash
 brew install bison flex pkg-config autoconf autoconf-archive automake libtool cmake openjdk@11
+```
+
+The following cmake is what is utilized with our rc and gold builds.
+```bash
+cmake -S <source_dir> -B <build_dir> -DCMAKE_BUILD_TYPE=Release -DUSE_OPTIONAL=OFF -DCLIENTTOOLS_ONLY=ON -DUSE_AZURE=OFF -DUSE_CASSANDRA=OFF -DUSE_PARQUET=OFF -DUSE_JAVA=OFF -DUSE_OPENLDAP=OFF
+cmake --build <build_dir> --parallel <thread_num> 
 ```
 
 On Windows:
@@ -192,31 +198,6 @@ cmake -S ~/HPCC-Platform -B ~/build -DVCPKG_FILES_DIR=~ -DUSE_OPTIONAL=OFF -DCMA
 #make all targets and output package, with all available threads
 cmake --build ~/build --parallel $(nproc) --target package
 ```
-
-#### plugins
-To build an individual plugin package, set the -DPLUGIN= variable.
-To include all plugins in a platform build, set the -DINCLUDE_PLUGINS=ON variable.
-To include individual plugins in a platform build, set -DINCLUDE_<plugin-name>=ON for each desired plugin. Example: -DINCLUDE_JAVAEMBED=ON.
-
-These are the allowable names for plugin names;
-
-* CASSANDRAEMBED
-* COUCHBASEEMBED
-* ECLBLAS
-* H3
-* JAVAEMBED
-* KAFKA
-* MEMCACHED
-* MONGODBEMBED
-* MYSQLEMBED
-* NLP
-* PARQUETEMBED
-* REDIS
-* REMBED
-* SQLITE3EMBED
-* SQS
-* WASMEMBED
-
 
 #### Clienttools
 To build the client tools only, do:
