@@ -4,7 +4,7 @@ This is the improved version of our incremental build script. It allows you to e
 ### Invoke the Script
 ```
 # from the local HPCC-Platform repos base directory
-./dockerfiles/image.sh
+./dockerfiles/image.sh build
 ```
 
 This will generate a docker image in your docker environment.
