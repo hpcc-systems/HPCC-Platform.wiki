@@ -23,7 +23,7 @@ To view images on your local machine, run `docker images`.
 |incr              |                   | perform an incremental build (faster version of 'build -m debug' |
 |install           | \<file\|folder\>  | install from a local deb file or build folder |
 |status            |                   | Tag the images as the latest |
-|-m, --mode        | \<debug\|release\>| specify the build mode |
+|-m, --mode        | \<debug\|release\|relwithdebinfo\>| specify the build mode |
 |-t, --tag         | \<tag\>           | tag the build volume with the current branch ref |
 |-r, --reconfigure | \<Cmake Vars\>    | reconfigure CMake before building |
 
